@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const { mode } = body;
 
-   const models = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
     async function callGemini(payload) {
       let lastError = null;
