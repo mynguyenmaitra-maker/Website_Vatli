@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay Phản Biện Vật Lí 11 cùng AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #fdfbf7;
+      --grid-line: #e5e0d5;
+      --ink-color: #2c2a29;
+      --ink-light: #5c5852;
+      --accent-blue: #3b82f6;
+      --accent-yellow: #fef08a;
+      --accent-green: #bbf7d0;
+      --accent-pink: #fecdd3;
+      --accent-orange: #fed7aa;
+      --accent-purple: #e9d5ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink-color);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 19px;
+      line-height: 1.55;
+      padding: 20px 15px 70px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .sketch-box {
+      background: #ffffff;
+      border: 2.5px solid var(--ink-color);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 5px 5px 0px var(--ink-color);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .sketch-box-alt {
+      background: #ffffff;
+      border: 2.2px solid var(--ink-color);
+      border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+      box-shadow: 4px 4px 0px var(--ink-color);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 115px;
+      height: 24px;
+      background-color: rgba(254, 240, 138, 0.9);
+      border-left: 1px dashed rgba(44, 42, 41, 0.35);
+      border-right: 1px dashed rgba(44, 42, 41, 0.35);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Mali', cursive, sans-serif;
+      font-weight: 700;
+      color: var(--ink-color);
+    }
+
+    .header-title { text-align: center; font-size: 29px; margin-bottom: 6px; line-height: 1.3; }
+    .header-sub { text-align: center; color: var(--ink-light); margin-bottom: 14px; font-size: 18px; }
+
+    .highlight-yellow {
+      background: linear-gradient(104deg, rgba(254,240,138,0) 1%, rgba(254,240,138,1) 3%, rgba(254,240,138,0.6) 6%, rgba(254,240,138,0.85) 94%, rgba(254,240,138,0) 98%);
+      padding: 0 6px;
+    }
+
+    .stats-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-orange);
+      border: 1.8px solid var(--ink-color);
+      border-radius: 12px 4px 10px 6px;
+      padding: 2px 11px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Mali', cursive;
+    }
+    .badge-blue { background: #dbeafe; }
+    .badge-green { background: var(--accent-green); }
+    .badge-purple { background: var(--accent-purple); }
+    .badge-yellow { background: var(--accent-yellow); }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+
+    .tab-btn {
+      padding: 13px 14px;
+      font-family: 'Mali', cursive;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-color);
+      background: #ffffff;
+      border: 2.5px solid var(--ink-color);
+      border-radius: 14px 6px 16px 8px;
+      box-shadow: 4px 4px 0px var(--ink-color);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+    .tab-btn:hover { background: #fef9c3; transform: translate(-1px, -1px); }
+    .tab-btn.active { background: var(--accent-yellow); transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--ink-color); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .student-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 10px; }
+    .input-group label { display: block; font-weight: 700; margin-bottom: 4px; font-family: 'Mali', cursive; font-size: 16px; }
+    .sketch-input {
+      width: 100%;
+      padding: 9px 14px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 18px;
+      color: var(--ink-color);
+      background: #fffdf9;
+      border: 2px solid var(--ink-color);
+      border-radius: 10px 4px 12px 5px;
+      outline: none;
+    }
+    .sketch-input:focus { background: #fefce8; box-shadow: 3px 3px 0px var(--ink-color); }
+
+    /* Bộ chọn đề kiểm tra */
+    .exam-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+    .exam-btn {
+      padding: 13px 16px;
+      border: 2.4px solid var(--ink-color);
+      border-radius: 14px 6px 14px 6px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Mali', cursive;
+      box-shadow: 4px 4px 0px var(--ink-color);
+      transition: all 0.12s ease;
+    }
+    .exam-btn:hover { background: #fef9c3; }
+    .exam-btn.active { background: #dbeafe; transform: translate(1px, 1px); box-shadow: 2px 2px 0px var(--ink-color); }
+
+    .section-banner {
+      background: var(--accent-yellow);
+      border: 2.5px solid var(--ink-color);
+      border-radius: 8px 20px 6px 18px;
+      box-shadow: 4px 4px 0px var(--ink-color);
+      padding: 13px 20px;
+      margin: 26px 0 18px;
+    }
+    .section-banner h2 { font-size: 21px; margin-bottom: 3px; }
+    .section-banner p { font-size: 17px; color: var(--ink-light); }
+
+    .q-title { font-size: 20px; font-weight: bold; margin: 6px 0 12px; }
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 2px solid var(--ink-color);
+      border-radius: 12px 5px 14px 6px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.12s ease;
+    }
+    .option-label:hover { background: #fef9c3; transform: translate(-2px, -2px); box-shadow: 3px 3px 0px var(--ink-color); }
+    .option-label input[type="radio"] { margin-top: 5px; accent-color: var(--ink-color); transform: scale(1.2); }
+
+    .tf-item { border: 2px dashed #a8a29e; border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; background: #fafaf9; }
+    .tf-controls { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+    .tf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 15px;
+      border: 2px solid var(--ink-color);
+      border-radius: 20px 8px 18px 10px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: 'Mali', cursive;
+      font-size: 15px;
+    }
+    .tf-btn:hover { background: #e0f2fe; }
+    .tf-btn input { accent-color: var(--ink-color); transform: scale(1.15); }
+
+    .short-answer-box textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 2px dashed var(--ink-color);
+      border-radius: 10px;
+      background: #fffdf9;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 18px;
+      color: #1d4ed8;
+      outline: none;
+      resize: vertical;
+      margin-top: 6px;
+    }
+    .short-answer-box textarea:focus { background: #fef9c3; border-style: solid; }
+
+    .self-grade-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border: 2px dashed var(--accent-blue);
+      border-radius: 10px;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ai-grade-result {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #f5f3ff;
+      border: 2px solid #7c3aed;
+      border-radius: 10px;
+      font-size: 17px;
+    }
+
+    .likert-row { border-bottom: 1.5px dashed #cbd5e1; padding: 12px 0; }
+    .likert-row:last-child { border-bottom: none; }
+    .likert-scale { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .likert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border: 1.8px solid var(--ink-color);
+      border-radius: 14px 6px 14px 6px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 15.5px;
+    }
+    .likert-pill:hover { background: #f3e8ff; }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 28px auto 10px;
+      padding: 14px 26px;
+      font-family: 'Mali', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-color);
+      background: var(--accent-green);
+      border: 3px solid var(--ink-color);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 6px 6px 0px var(--ink-color);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn-submit:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px var(--ink-color); background: #86efac; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e0e7ff;
+      border: 2px solid var(--ink-color);
+      border-radius: 12px 5px 12px 5px;
+      padding: 8px 15px;
+      font-family: 'Mali', cursive;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink-color);
+      color: var(--ink-color);
+    }
+    .btn-secondary:hover { background: #c7d2fe; }
+    .btn-secondary:disabled { opacity: 0.6; cursor: wait; }
+    .btn-ai { background: #e9d5ff; }
+    .btn-ai:hover { background: #d8b4fe; }
+    .btn-csv { background: #fef08a; }
+    .btn-csv:hover { background: #fde047; }
+
+    .feedback-box { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--ink-color); font-size: 17px; }
+    .feedback-correct { background: #dcfce7; }
+    .feedback-wrong { background: #ffe4e6; }
+    .feedback-info { background: #fef9c3; }
+
+    #result-panel {
+      display: none;
+      background: #fffbeb;
+      border: 3px solid var(--ink-color);
+      border-radius: 18px 6px 20px 8px;
+      box-shadow: 7px 7px 0px var(--ink-color);
+      padding: 26px;
+      margin-top: 28px;
+    }
+
+    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 16px 0; }
+    .score-card {
+      background: #fff;
+      border: 2.5px solid var(--ink-color);
+      border-radius: 16px 6px 16px 6px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 4px 4px 0px var(--ink-color);
+    }
+    .score-big { font-family: 'Mali', cursive; font-size: 34px; font-weight: 700; margin: 4px 0; }
+
+    .criteria-bar-wrap { margin-bottom: 10px; }
+    .criteria-bar-head { display: flex; justify-content: space-between; font-weight: bold; font-size: 16.5px; }
+    .criteria-track { height: 14px; background: #e5e7eb; border: 1.8px solid var(--ink-color); border-radius: 8px; overflow: hidden; margin-top: 3px; }
+    .criteria-fill { height: 100%; background: #60a5fa; transition: width 0.4s ease; }
+
+    .level-card { background: #fff; border: 2px solid var(--ink-color); border-radius: 12px; padding: 16px 18px; margin-top: 14px; }
+    .level-card ul { padding-left: 22px; margin-top: 6px; }
+
+    .sketch-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 16.5px; }
+    .sketch-table th, .sketch-table td { border: 2px solid var(--ink-color); padding: 9px 10px; text-align: left; vertical-align: top; }
+    .sketch-table th { background: var(--accent-yellow); font-family: 'Mali', cursive; font-size: 15.5px; }
+
+    .gp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 14px; }
+    .gp-card { background: #fff; border: 2.2px solid var(--ink-color); border-radius: 14px 6px 14px 6px; box-shadow: 4px 4px 0px var(--ink-color); padding: 16px; }
+
+    .chapter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .chap-btn {
+      padding: 11px 12px;
+      border: 2.2px solid var(--ink-color);
+      border-radius: 12px 5px 12px 5px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Mali', cursive;
+      font-size: 15px;
+      box-shadow: 3px 3px 0px var(--ink-color);
+    }
+    .chap-btn.active { background: var(--accent-yellow); transform: translate(1px, 1px); }
+
+    .chap-banner {
+      background: #fef3c7;
+      border: 2.5px solid var(--ink-color);
+      border-radius: 14px 6px 14px 6px;
+      box-shadow: 4px 4px 0px var(--ink-color);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .lesson-card { padding: 10px 12px; border: 2px solid var(--ink-color); border-radius: 10px 4px 10px 4px; background: #fff; cursor: pointer; transition: all 0.1s ease; }
+    .lesson-card:hover { background: #fef9c3; }
+    .lesson-card.active { background: var(--ink-color); color: #fff; box-shadow: 3px 3px 0px #94a3b8; }
+    .lesson-card-top { display: flex; justify-content: space-between; align-items: center; font-family: 'Mali', cursive; font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+    .prog-pill { padding: 1px 8px; border-radius: 10px; font-size: 13px; background: var(--accent-green); color: var(--ink-color); border: 1.5px solid var(--ink-color); }
+
+    .gp-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin: 14px 0; }
+    .gp-pill-btn { padding: 8px 10px; border: 2px solid var(--ink-color); border-radius: 10px; background: #fff; cursor: pointer; font-family: 'Mali', cursive; font-size: 14px; text-align: center; }
+    .gp-pill-btn.active { background: var(--ink-color); color: #fff; }
+    .gp-pill-btn.viewed { background: #dcfce7; }
+    .gp-pill-btn.active.viewed { background: var(--ink-color); color: #bbf7d0; }
+
+    .prompt-box { background: #f8fafc; border: 2px dashed var(--ink-color); border-radius: 10px; padding: 12px 14px; margin-top: 8px; font-style: italic; }
+
+    /* Khung Chat AI trực tiếp trong Kho 156 ví dụ */
+    .ai-chat-panel {
+      margin-top: 16px;
+      border: 2.4px solid var(--ink-color);
+      border-radius: 14px 6px 14px 6px;
+      background: #faf5ff;
+      padding: 14px 16px;
+      box-shadow: 4px 4px 0px var(--ink-color);
+    }
+    .chat-messages {
+      max-height: 310px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 2px dashed #a855f7;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-bubble {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1.8px solid var(--ink-color);
+      font-size: 17px;
+      white-space: pre-wrap;
+      max-width: 92%;
+    }
+    .chat-bubble.user { align-self: flex-end; background: #dbeafe; }
+    .chat-bubble.model { align-self: flex-start; background: #fefce8; }
+    .chat-input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chat-input-row input { flex: 1; min-width: 220px; }
+
+    .sticky-progress {
+      position: sticky;
+      top: 8px;
+      z-index: 50;
+      background: #fffbeb;
+      border: 2.2px solid var(--ink-color);
+      border-radius: 12px 6px 12px 6px;
+      box-shadow: 3px 3px 0px var(--ink-color);
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 16px;
+    }
+    .mini-track { flex: 1; min-width: 140px; height: 12px; background: #e5e7eb; border: 1.6px solid var(--ink-color); border-radius: 8px; overflow: hidden; }
+    .mini-fill { height: 100%; width: 0%; background: #4ade80; transition: width 0.25s ease; }
+
+    .env-banner {
+      display: none;
+      background: #ffedd5;
+      border: 2px dashed #ea580c;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    @media (max-width: 650px) {
+      .nav-tabs { grid-template-columns: 1fr; }
+      .header-title { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER SỔ TAY -->
+    <div class="sketch-box">
+      <div class="tape"></div>
+      <h1 class="header-title">
+        Sổ Tay <span class="highlight-yellow">Tư Duy Phản Biện</span> Vật Lí 11 cùng AI
+      </h1>
+      <p class="header-sub">
+        Ứng dụng trí tuệ nhân tạo (Gemini AI) phát triển năng lực tư duy phản biện cho học sinh trong học tập môn Vật lí 11
+      </p>
+      <div class="stats-row">
+        <span class="badge badge-purple">6 câu khảo sát AI</span>
+        <span class="badge">2 bộ đề kiểm tra (Chương I–II &amp; III–IV · 27 đơn vị)</span>
+        <span class="badge badge-blue">Gemini AI chấm tự luận &amp; tranh biện</span>
+        <span class="badge badge-green">4 chương · 26 bài · 156 ví dụ</span>
+      </div>
+    </div>
+
+    <div class="env-banner" id="local-warning">
+      <strong>Lưu ý chế độ mở trực tiếp trên máy:</strong> Các tính năng chấm trắc nghiệm, Đúng/Sai, xuất CSV và tra cứu 156 ví dụ vẫn hoạt động bình thường. Để bật <strong>Gemini AI chấm tự luận và đối thoại trực tiếp</strong>, hãy đưa thư mục này lên Vercel theo file <code>HUONG_DAN_DEPLOY_VERCEL.md</code>.
+    </div>
+
+    <!-- THANH CHUYỂN TAB -->
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-test">1. Khảo sát AI &amp; Kiểm tra (2 đề)</button>
+      <button type="button" class="tab-btn" data-tab="tab-guide">2. Sáu giải pháp &amp; Lộ trình</button>
+      <button type="button" class="tab-btn" data-tab="tab-bank">3. Kho 156 ví dụ &amp; Chat AI</button>
+    </div>
+
+    <!-- ==================== TAB 1: KHẢO SÁT AI (TRƯỚC) & 2 ĐỀ KIỂM TRA ==================== -->
+    <div id="tab-test" class="tab-panel active">
+      <div class="sketch-box-alt">
+        <h3 style="font-size:20px; margin-bottom:6px;">Thông tin người thực hiện &amp; Chọn đề kiểm tra</h3>
+        <div class="student-info-grid">
+          <div class="input-group">
+            <label for="student-name">Họ và tên (hoặc Mã số HS):</label>
+            <input type="text" id="student-name" class="sketch-input" placeholder="Ví dụ: Nguyễn Văn A hoặc HS01..." />
+          </div>
+          <div class="input-group">
+            <label for="student-class">Lớp / Nhóm thực nghiệm:</label>
+            <input type="text" id="student-class" class="sketch-input" placeholder="Ví dụ: 11A1 – Nhóm thực nghiệm" />
+          </div>
+        </div>
+
+        <div style="margin-top:14px; font-family:'Mali', cursive; font-weight:700; font-size:16px;">Chọn bộ đề kiểm tra đánh giá:</div>
+        <div class="exam-selector">
+          <button type="button" class="exam-btn active" id="exam-btn-1" onclick="switchExam('exam1')">
+            <div style="font-size:17px;">Đề 1: Chương I &amp; Chương II</div>
+            <div style="font-size:14.5px; color:#475569; font-family:'Patrick Hand', cursive;">Dao động &amp; Sóng · 7 TN + 4 Đ/S + 4 Tự luận (27 đơn vị)</div>
+          </button>
+          <button type="button" class="exam-btn" id="exam-btn-2" onclick="switchExam('exam2')">
+            <div style="font-size:17px;">Đề 2: Chương III &amp; Chương IV</div>
+            <div style="font-size:14.5px; color:#475569; font-family:'Patrick Hand', cursive;">Điện trường &amp; Dòng điện · 6 TN + 4 Đ/S + 5 Tự luận (27 đơn vị)</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="sticky-progress" id="quiz-progress-bar">
+        <span><strong>Tiến độ hoàn thành:</strong> <span id="progress-count">0/33</span> mục (6 khảo sát + 27 đơn vị kiểm tra)</span>
+        <div class="mini-track"><div class="mini-fill" id="progress-fill"></div></div>
+      </div>
+
+      <form id="quiz-form">
+        <!-- BƯỚC 1: KHẢO SÁT AI TRƯỚC -->
+        <div class="section-banner" style="background: var(--accent-purple); margin-top: 10px;">
+          <h2>BÀI KHẢO SÁT THÓI QUEN &amp; HÀNH VI SỬ DỤNG AI (6 nhận định)</h2>
+          <p>Trả lời phần khảo sát trước khi làm bài kiểm tra tư duy phản biện (1 = Hoàn toàn không đồng ý → 5 = Hoàn toàn đồng ý).</p>
+        </div>
+        <div class="sketch-box-alt" id="survey-container"></div>
+
+        <!-- BƯỚC 2: KHUNG PHÂN HÓA & BÀI KIỂM TRA -->
+        <div class="sketch-box-alt" id="exam-intro-box" style="background:#fefce8; margin-top:24px;"></div>
+
+        <div class="section-banner" id="banner-p1"></div>
+        <div id="part1-container"></div>
+
+        <div class="section-banner" id="banner-p2" style="background: #dbeafe;"></div>
+        <div id="part2-container"></div>
+
+        <div class="section-banner" id="banner-p3" style="background: var(--accent-green);"></div>
+        <div id="part3-container"></div>
+
+        <button type="button" class="btn-submit" id="submit-btn">Nộp bài &amp; Đánh giá ngay</button>
+      </form>
+
+      <!-- MÀN HÌNH KẾT QUẢ -->
+      <div id="result-panel">
+        <h2 style="text-align:center; font-size:25px;">HỒ SƠ ĐÁNH GIÁ TƯ DUY PHẢN BIỆN &amp; HÀNH VI DÙNG AI</h2>
+        <p id="student-summary" style="text-align:center; color: var(--ink-light); margin-top: 4px;"></p>
+
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" class="btn-secondary btn-ai" id="grade-all-ai-btn">✨ Chấm toàn bộ tự luận Phần III bằng Gemini AI</button>
+          <div id="ai-grade-status" style="font-size:16px; color:#6d28d9; margin-top:6px;"></div>
+        </div>
+
+        <div class="result-grid">
+          <div class="score-card" style="background: #f3e8ff;">
+            <div style="font-weight:bold;">Khảo sát hành vi dùng AI</div>
+            <div class="score-big" id="survey-score-display">0/30</div>
+            <div id="survey-badge" class="badge badge-purple" style="margin-top:4px;">Chưa khảo sát đủ</div>
+          </div>
+          <div class="score-card" style="background: var(--accent-yellow);">
+            <div style="font-weight:bold;">Điểm kiểm tra tư duy phản biện</div>
+            <div class="score-big" id="total-score-display">0/27</div>
+            <div id="level-badge" class="badge" style="margin-top:4px;">Chưa xếp loại</div>
+          </div>
+        </div>
+
+        <div class="level-card">
+          <h3>1. Nhận xét tự động theo bài làm</h3>
+          <ul id="auto-feedback-list"></ul>
+        </div>
+
+        <div class="level-card">
+          <h3>2. Hồ sơ 6 tiêu chí tư duy phản biện</h3>
+          <div id="criteria-bars" style="margin-top:10px;"></div>
+          <p id="priority-advice" style="margin-top:10px; font-weight:bold; color:#b45309;"></p>
+        </div>
+
+        <div class="level-card" style="background:#f0fdf4;">
+          <h3>3. Lộ trình 8 tuần &amp; Giải pháp ưu tiên dành cho bạn</h3>
+          <div id="roadmap-content" style="margin-top:8px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:20px;">
+          <button type="button" class="btn-secondary btn-csv" id="export-csv-btn">Xuất kết quả ra file CSV (Excel)</button>
+          <button type="button" class="btn-secondary" id="goto-bank-btn">Mở kho 156 ví dụ &amp; Chat AI →</button>
+          <button type="button" class="btn-secondary" style="background:#ffe4e6;" id="reset-btn">Làm lại bài kiểm tra</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: SÁU GIẢI PHÁP & LỘ TRÌNH ==================== -->
+    <div id="tab-guide" class="tab-panel">
+      <div class="sketch-box">
+        <div class="tape"></div>
+        <h2 style="font-size:24px; margin-bottom:8px;">Hệ thống 6 giải pháp sư phạm ứng dụng AI phát triển tư duy phản biện</h2>
+        <p style="color:var(--ink-light);">Thiết kế theo quy trình tuần tự giúp học sinh chuyển từ tâm lí ỷ lại sang chủ động đặt câu hỏi, kiểm chứng bằng chứng và phản biện lập luận của AI.</p>
+        <div class="gp-grid" id="six-solutions-grid"></div>
+      </div>
+
+      <div class="sketch-box-alt">
+        <h2 style="font-size:23px; margin-bottom:8px;">Bảng tiêu chí đánh giá (Rubric 6 tiêu chí × 4 cấp độ)</h2>
+        <div style="overflow-x:auto;">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">Tiêu chí</th>
+                <th>Cấp 1 – Cần phát triển (0–10)</th>
+                <th>Cấp 2 – Đạt (11–17)</th>
+                <th>Cấp 3 – Khá (18–22)</th>
+                <th>Cấp 4 – Tốt (23–27)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Nhận diện vấn đề</strong></td><td>Chấp nhận nguyên văn câu trả lời của AI, chưa phát hiện điểm bất hợp lí.</td><td>Nhận ra lỗi rõ ràng về số liệu hoặc đơn vị khi có gợi ý.</td><td>Chủ động phát hiện mâu thuẫn vật lí hoặc thiếu điều kiện áp dụng.</td><td>Nhận diện nhanh các ngộ nhận tinh vi và lỗi ngụy biện nhân quả của AI.</td></tr>
+              <tr><td><strong>2. Đặt câu hỏi</strong></td><td>Chỉ nhập đề bài nhờ AI giải hộ toàn bộ.</td><td>Biết hỏi lại "vì sao" nhưng câu hỏi còn chung chung.</td><td>Đặt được câu hỏi kiểm tra giả định và điều kiện công thức.</td><td>Thiết kế chuỗi câu hỏi đào sâu, ép AI không được kết luận thay.</td></tr>
+              <tr><td><strong>3. Phân tích</strong></td><td>Chỉ nhìn kết quả cuối cùng, bỏ qua các bước lập luận trung gian.</td><td>Tách được dữ kiện đã cho nhưng còn nhầm lẫn đại lượng gần giống nhau.</td><td>Phân tích đúng mối quan hệ nguyên nhân – kết quả giữa các đại lượng.</td><td>Phân tích đa chiều (công thức, đồ thị, hiện tượng thực nghiệm).</td></tr>
+              <tr><td><strong>4. Kiểm chứng</strong></td><td>Không đối chiếu câu trả lời của AI với SGK hay số liệu đo.</td><td>Biết kiểm tra lại phép tính cơ bản nhưng bỏ qua tính hợp lí thực tế.</td><td>Đối chiếu chéo với công thức SGK, đồ thị hoặc mô phỏng PhET.</td><td>Kiểm chứng chặt chẽ bằng nhiều cách và bảo vệ tính trung thực số liệu.</td></tr>
+              <tr><td><strong>5. Phản biện</strong></td><td>Chưa đưa ra được lí lẽ phản bác khi AI lập luận sai.</td><td>Nêu được ý kiến không đồng tình nhưng giải thích còn thiếu căn cứ.</td><td>Chỉ rõ chỗ sai của AI và đưa ra lập luận sửa đúng.</td><td>Tranh biện sắc bén, dùng phản ví dụ và bằng chứng thực nghiệm thuyết phục.</td></tr>
+              <tr><td><strong>6. Kết luận</strong></td><td>Sao chép nguyên văn kết luận của AI.</td><td>Tóm tắt lại ý chính nhưng còn phụ thuộc cách diễn đạt của AI.</td><td>Tự viết lại kết luận khoa học rõ ràng, đúng bản chất vật lí.</td><td>Khái quát hóa được điều kiện áp dụng, giới hạn và bài học rút ra.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sketch-box-alt" style="background:#f0fdf4;">
+        <h2 style="font-size:23px; margin-bottom:8px;">Lộ trình rèn luyện 8 tuần theo từng mức độ</h2>
+        <div style="overflow-x:auto;">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">Mức độ</th>
+                <th>Giải pháp trọng tâm</th>
+                <th>Tuần 1–2</th>
+                <th>Tuần 3–4</th>
+                <th>Tuần 5–6</th>
+                <th>Tuần 7–8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Cấp 1 – Cần phát triển</strong><br>(0–10 đơn vị)</td><td>GP 1 · GP 2 · GP 6</td><td>Tập tự dự đoán trước khi mở AI; dùng prompt gợi mở từng bước.</td><td>Đối chiếu mọi công thức AI nêu với mục trọng tâm bài học.</td><td>Luyện nhận diện lỗi đơn vị và giá trị phi thực tế.</td><td>Tự viết kết luận ngắn và làm lại bài kiểm tra đánh giá tiến bộ.</td></tr>
+              <tr><td><strong>Cấp 2 – Đạt</strong><br>(11–17 đơn vị)</td><td>GP 1 · GP 3 · GP 2</td><td>Thực hành quy trình 5 bước trên các bài khái niệm cơ bản.</td><td>Tham gia hoạt động "AI nói sai – Học sinh tìm đúng" theo nhóm.</td><td>Luyện đặt câu hỏi về điều kiện áp dụng của từng công thức.</td><td>Xử lí bảng số liệu thực hành với AI mà không sửa số liệu gốc.</td></tr>
+              <tr><td><strong>Cấp 3 – Khá</strong><br>(18–22 đơn vị)</td><td>GP 2 · GP 3 · GP 4</td><td>Bắt lỗi ngụy biện nhân quả và điều kiện biên trong lời giải AI.</td><td>Tranh biện theo luật với AI về các tình huống có vấn đề.</td><td>Phân tích sai số thực nghiệm và đề xuất cải tiến phép đo.</td><td>Tự biên soạn bộ câu lệnh kiểm chứng cho từng chương.</td></tr>
+              <tr><td><strong>Cấp 4 – Tốt</strong><br>(23–27 đơn vị)</td><td>GP 4 · GP 5 · GP 6</td><td>Tranh biện đa chiều, yêu cầu AI đóng vai phản biện khó tính.</td><td>Phân tích dữ liệu thực nghiệm phức tạp, nhận diện số liệu ngoại lai.</td><td>So sánh nhiều mô hình giải thích cho cùng một hiện tượng Vật lí.</td><td>Xây dựng ngân hàng câu lệnh chuẩn hỗ trợ bạn học cùng lớp.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: KHO VÍ DỤ 4 CHƯƠNG & CHAT AI TRỰC TIẾP ==================== -->
+    <div id="tab-bank" class="tab-panel">
+      <div class="sketch-box-alt" style="padding:14px 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong>Tiến độ khám phá kho học liệu:</strong>
+            <span id="overall-progress-text" style="color:#1d4ed8; font-weight:bold;">0/156 giải pháp đã xem</span>
+          </div>
+          <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:14px;" id="reset-progress-btn">Đặt lại tiến độ đã xem</button>
+        </div>
+      </div>
+
+      <div class="chapter-bar" id="chapter-selector"></div>
+      <div class="chap-banner" id="chapter-banner"></div>
+      <h3 style="font-size:19px; margin-bottom:10px;">Chọn bài học trong chương:</h3>
+      <div class="lesson-grid" id="lesson-grid"></div>
+
+      <div class="sketch-box" id="lesson-detail-box">
+        <div class="tape"></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="badge badge-blue" id="detail-chap-label">Chương I</span>
+            <h2 id="detail-lesson-title" style="font-size:23px; margin-top:4px;">Bài 1: Dao động điều hòa</h2>
+          </div>
+          <div id="detail-keywords" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+        <div class="gp-selector" id="gp-selector"></div>
+        <div id="gp-detail-content" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 2 BỘ ĐỀ KIỂM TRA (MỖI ĐỀ 15 CÂU · 27 ĐƠN VỊ) ====================
+    const EXAMS = {
+      exam1: {
+        name: 'Đề 1 – Chương I & II (Dao động & Sóng)',
+        introHtml: `
+          <h3 style="font-size:20px; margin-bottom:6px;">Đề 1: Chương I (Dao động) &amp; Chương II (Sóng) · 15 câu · 27 đơn vị</h3>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px; font-size:16.5px; margin-top:6px;">
+            <div><strong>Cấp độ 1:</strong> Nhận diện bản chất, định nghĩa</div>
+            <div><strong>Cấp độ 2:</strong> Phân tích điều kiện, đối chiếu lập luận</div>
+            <div><strong>Cấp độ 3:</strong> Phát hiện ngộ nhận, bác bỏ suy luận sai</div>
+            <div><strong>Cấp độ 4:</strong> Phản biện đa chiều, giới hạn mô hình thực tế</div>
+          </div>`,
+        p1Title: 'PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (Câu 1 – Câu 7 | 7 đơn vị)',
+        p1Desc: 'Mỗi câu trả lời đúng được tính 1 đơn vị. Chọn phương án phản biện chính xác nhất.',
+        p2Title: 'PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (Câu 8 – Câu 11 | 16 đơn vị)',
+        p2Desc: 'Mỗi câu gồm 4 nhận định a, b, c, d. Chọn Đúng hoặc Sai cho từng ý (mỗi ý đúng = 1 đơn vị).',
+        p3Title: 'PHẦN III. TỰ LUẬN NGẮN (Câu 12 – Câu 15 | 4 đơn vị)',
+        p3Desc: 'Trình bày ngắn gọn bản chất vật lí (1–2 câu). Có thể dùng Gemini AI chấm tự động hoặc tự đối chiếu gợi ý.',
+        part1: [
+          {
+            id: 'q1', tag: 'Cấp độ 2 · Chương I – Bài 3', criterion: 2,
+            text: 'Câu 1: Một vật dao động điều hoà trên trục Ox quanh vị trí cân bằng O. Khi vật đang chuyển động từ biên dương +A về vị trí cân bằng O, một học sinh nhận xét: "Vận tốc và gia tốc của vật ngược pha nhau nên chúng trái dấu; khi tiến về O, giá trị vận tốc của vật tăng dần". Nhận định phản biện nào sau đây chính xác nhất?',
+            options: [
+              'Nhận xét đúng vì khi vật tiến về vị trí cân bằng, tốc độ tăng nên vận tốc và gia tốc cùng dấu dương.',
+              'Sai ở hai điểm: vận tốc và gia tốc vuông pha nhau; khi đi từ +A về O chúng cùng dấu âm, còn giá trị đại số của vận tốc giảm dần trong khi tốc độ tăng.',
+              'Sai ở ý đầu vì vận tốc và gia tốc cùng pha nhau; ý sau đúng vì tốc độ của vật tăng khi tiến về O.',
+              'Sai ở ý sau vì vật chuyển động chậm dần khi về O; ý đầu đúng vì vận tốc và gia tốc ngược pha nhau.'
+            ],
+            answer: 1,
+            explain: 'Vận tốc và gia tốc vuông pha; khi đi từ +A về O thì v < 0 và a < 0, tốc độ tăng nhưng giá trị đại số của v giảm.'
+          },
+          {
+            id: 'q2', tag: 'Cấp độ 3 · Chương I – Bài 2', criterion: 4,
+            text: 'Câu 2: Hai chất điểm dao động điều hoà trên hai đường thẳng song song sát nhau với cùng biên độ A và cùng tần số f. Tại thời điểm t, hai chất điểm gặp nhau ở li độ x = +A/2 nhưng chuyển động ngược chiều nhau. Một bạn kết luận: "Vì hai chất điểm ở cùng một vị trí và có cùng tần số nên độ lệch pha giữa chúng bằng 0; nếu chúng ngược chiều thì độ lệch pha phải là π". Lỗi sai bản chất trong lập luận của bạn đó là gì?',
+            options: [
+              'Hai dao động cùng pha tại vị trí cân bằng, còn tại x = +A/2 độ lệch pha bằng π/2.',
+              'Độ lệch pha khi ngược chiều tại x = +A/2 là 2π/3 chứ không phải 0 hay π (ngược pha đòi hỏi li độ đối nhau, trừ ở vị trí cân bằng).',
+              'Khi hai vật đi ngược chiều nhau tại cùng li độ, tần số dao động của chúng phải khác nhau nên không xác định được độ lệch pha.',
+              'Vì đang ở cùng một li độ nên hai vật cùng pha với nhau, còn chiều chuyển động không ảnh hưởng đến độ lệch pha.'
+            ],
+            answer: 1,
+            explain: 'Tại x = +A/2 ngược chiều nhau, pha của hai vật là +π/3 và −π/3 nên độ lệch pha bằng 2π/3.'
+          },
+          {
+            id: 'q3', tag: 'Cấp độ 3 · Chương I – Bài 5', criterion: 3,
+            text: 'Câu 3: Một học sinh lập luận: "Trong dao động điều hoà, cả động năng và thế năng đều biến thiên tuần hoàn với tần số 2f. Vì tổng của hai đại lượng biến thiên cùng tần số nói chung cũng biến thiên với tần số đó, nên cơ năng của vật cũng phải dao động với tần số 2f". Phản biện nào sau đây nêu đúng nguyên nhân khiến kết luận của học sinh bị sai?',
+            options: [
+              'Động năng và thế năng biến thiên với tần số f chứ không phải 2f.',
+              'Động năng và thế năng biến thiên vuông pha nhau nên bình phương tổng của chúng mới là hằng số.',
+              'Phần biến thiên của động năng và thế năng có cùng tần số 2f, cùng biên độ nhưng ngược pha nhau nên triệt tiêu nhau khi cộng lại.',
+              'Thế năng không phải hàm biến thiên điều hoà theo thời gian nên không thể cộng trực tiếp với động năng như hai dao động cùng tần số.'
+            ],
+            answer: 2,
+            explain: 'Phần biến thiên của động năng và thế năng có cùng tần số 2f, cùng biên độ nhưng ngược pha nhau nên triệt tiêu nhau khi cộng lại.'
+          },
+          {
+            id: 'q4', tag: 'Cấp độ 4 · Chương I – Bài 6', criterion: 5,
+            text: 'Câu 4: Để giảm rung lắc cho hai công trình khác nhau, kỹ sư đề xuất: (1) Tăng độ nhớt dầu trong giảm xóc ô tô lên mức rất cao để triệt tiêu nhanh dao động và (2) Làm mặt cầu bộ hành thật nhẵn, giảm lực cản không khí tối đa để giảm biên độ khi có cộng hưởng do bước chân. Đánh giá nào sau đây đúng về mặt vật lí?',
+            options: [
+              'Cả hai đề xuất đều hợp lí vì triệt tiêu được dao động và giảm ma sát cản trở.',
+              'Đề xuất (1) hợp lí, nhưng đề xuất (2) sai vì giảm lực cản lại làm biên độ cộng hưởng tăng mạnh.',
+              'Đề xuất (2) hợp lí, nhưng đề xuất (1) sai vì lực cản quá lớn làm hệ hồi phục rất chậm, gây xóc nảy khi gặp ổ gà liên tiếp.',
+              'Cả hai đề xuất đều phản tác dụng: (1) làm hệ tắt dần quá chậm gây xóc khi gặp gờ liên tiếp, còn (2) giảm lực cản lại làm đỉnh cộng hưởng cao hơn.'
+            ],
+            answer: 3,
+            explain: 'Lực cản quá lớn khiến giảm xóc hồi phục chậm; giảm lực cản ở cầu lại làm biên độ cộng hưởng tăng cao.'
+          },
+          {
+            id: 'q5', tag: 'Cấp độ 2 · Chương II – Bài 8 & 9', criterion: 0,
+            text: 'Câu 5: Quan sát một chiếc phao nhỏ trên mặt hồ khi có sóng truyền từ ngoài khơi vào bờ, một bạn phát biểu: "Sóng truyền năng lượng vào bờ nên sẽ kéo phao dịch chuyển dần vào bờ; nếu gõ mặt nước nhanh gấp đôi để tăng tần số lên 2 lần thì tốc độ truyền sóng trên mặt nước cũng tăng gấp 2 lần". Số lỗi sai về bản chất vật lí trong phát biểu trên là:',
+            options: [
+              '0 (cả hai ý trong phát biểu đều đúng).',
+              '1 (sai ở việc phao dịch chuyển vào bờ, còn tốc độ sóng tăng khi tần số tăng).',
+              '2 (sóng không truyền vật chất vào bờ và tốc độ sóng phụ thuộc bản chất môi trường, không tăng theo tần số).',
+              '3 (cả việc truyền năng lượng, truyền vật chất và tốc độ truyền sóng đều sai).'
+            ],
+            answer: 2,
+            explain: 'Sóng không truyền vật chất vào bờ; tốc độ truyền sóng phụ thuộc vào bản chất môi trường, không tỉ lệ với tần số.'
+          },
+          {
+            id: 'q6', tag: 'Cấp độ 3 · Chương II – Bài 11', criterion: 2,
+            text: 'Câu 6: Khi so sánh tia X và ánh sáng đỏ trong thang sóng điện từ, một học sinh khẳng định: "Trong chân không, tia X có tần số lớn hơn ánh sáng đỏ nên truyền nhanh hơn. Khi truyền từ không khí vào nước, tần số của ánh sáng đỏ giảm đi làm cho bước sóng của nó ngắn lại". Nhận định phản biện nào đúng?',
+            options: [
+              'Trong chân không, tia X và ánh sáng đỏ truyền với cùng tốc độ c; khi truyền sang nước, tần số không đổi nhưng tốc độ giảm nên bước sóng giảm.',
+              'Trong chân không tia X truyền nhanh hơn là đúng, nhưng khi vào nước thì tần số ánh sáng đỏ tăng lên chứ không giảm.',
+              'Trong chân không chúng truyền cùng tốc độ c, nhưng khi vào nước tốc độ không đổi mà tần số giảm làm bước sóng ngắn lại.',
+              'Ánh sáng đỏ có bước sóng lớn hơn nên truyền nhanh hơn tia X cả trong chân không lẫn trong nước.'
+            ],
+            answer: 0,
+            explain: 'Trong chân không mọi sóng điện từ truyền cùng tốc độ c; khi vào nước, tần số giữ nguyên, tốc độ giảm nên bước sóng giảm.'
+          },
+          {
+            id: 'q7', tag: 'Cấp độ 3 · Chương II – Bài 13', criterion: 1,
+            text: 'Câu 7: Một học sinh cho rằng: "Trên sợi dây có sóng dừng ổn định, hai điểm nằm hai bên một nút sóng liền kề dao động cùng pha nhau; điểm khác biệt cơ bản giữa sóng dừng và sóng chạy là sóng dừng có các điểm đứng yên". Phản biện nào sau đây chính xác nhất?',
+            options: [
+              'Học sinh nói đúng về pha, nhưng sai ở chỗ sóng chạy cũng có các điểm đứng yên cố định.',
+              'Sai ở chỗ hai điểm nằm hai bên một nút sóng liền kề dao động ngược pha nhau; ngoài ra trong sóng dừng các điểm cùng một bó sóng dao động cùng pha, còn trong sóng chạy pha biến thiên liên tục theo vị trí.',
+              'Sai ở chỗ các điểm trên dây có sóng dừng dao động cùng pha với nhau bất kể vị trí nút sóng.',
+              'Học sinh nói đúng cả hai vế của lập luận trên.'
+            ],
+            answer: 1,
+            explain: 'Hai điểm hai bên nút sóng liền kề dao động ngược pha; trong một bó sóng dừng các điểm cùng pha, còn sóng chạy pha biến thiên liên tục.'
+          }
+        ],
+        part2: [
+          {
+            id: 'q8', tag: 'Câu 8 · Chương I – Bài 1, 2, 3, 5 (A = 4 cm, T = 2 s)',
+            items: [
+              { key: 'a', criterion: 0, text: 'a) [Cấp độ 1] Quỹ đạo chuyển động của vật dài 8 cm và trong một chu kì vật đi được quãng đường 16 cm.', answer: true, explain: 'Đúng (L = 2A = 8 cm; S = 4A = 16 cm).' },
+              { key: 'b', criterion: 2, text: 'b) [Cấp độ 2] Khi đi qua vị trí cân bằng O, tốc độ của vật đạt cực đại và gia tốc của vật bằng 0.', answer: true, explain: 'Đúng.' },
+              { key: 'c', criterion: 4, text: 'c) [Cấp độ 3] Tại vị trí có li độ x = +2 cm, dù vật đang đi theo chiều dương hay chiều âm thì gia tốc của vật đều hướng về vị trí cân bằng O.', answer: true, explain: 'Đúng (vectơ gia tốc luôn hướng về VTCB).' },
+              { key: 'd', criterion: 2, text: 'd) [Cấp độ 2] Nếu tăng biên độ dao động lên gấp đôi nhưng giữ nguyên tần số và khối lượng vật, thì cơ năng của vật tăng lên gấp đôi.', answer: false, explain: 'Sai (cơ năng tỉ lệ với A² nên tăng 4 lần).' }
+            ]
+          },
+          {
+            id: 'q9', tag: 'Câu 9 · Chương I – Bài 6 (f₀ = 2,5 Hz, F = F₀cos(2πft))',
+            items: [
+              { key: 'a', criterion: 0, text: 'a) [Cấp độ 1] Khi dao động đã ổn định, tần số dao động cưỡng bức của con lắc bằng tần số f của ngoại lực.', answer: true, explain: 'Đúng.' },
+              { key: 'b', criterion: 2, text: 'b) [Cấp độ 2] Nếu tăng dần tần số ngoại lực f từ 1,0 Hz lên 4,0 Hz, biên độ dao động cưỡng bức tăng dần đến cực đại rồi giảm.', answer: true, explain: 'Đúng (đạt cực đại tại f = f₀ = 2,5 Hz).' },
+              { key: 'c', criterion: 4, text: 'c) [Cấp độ 3] Khi xảy ra cộng hưởng (f = f₀), nếu nhúng con lắc vào nước để tăng lực cản thì tần số dao động cưỡng bức của con lắc cũng giảm theo.', answer: false, explain: 'Sai (tần số cưỡng bức vẫn bằng f, lực cản làm giảm biên độ).' },
+              { key: 'd', criterion: 5, text: 'd) [Cấp độ 4] Trong thực tế, hiện tượng cộng hưởng vừa có thể gây hại (làm rung lắc mạnh cầu, công trình) vừa có thể mang lại lợi ích (hộp cộng hưởng của đàn ghi-ta, lò vi sóng).', answer: true, explain: 'Đúng.' }
+            ]
+          },
+          {
+            id: 'q10', tag: 'Câu 10 · Chương II – Bài 8, 9, 11 (Sóng âm & Sóng điện từ)',
+            items: [
+              { key: 'a', criterion: 0, text: 'a) [Cấp độ 1] Sóng âm truyền trong không khí là sóng dọc, còn sóng ánh sáng là sóng điện từ (sóng ngang).', answer: true, explain: 'Đúng.' },
+              { key: 'b', criterion: 2, text: 'b) [Cấp độ 2] Khi sóng âm truyền từ không khí vào nước, tần số của âm không đổi nhưng bước sóng tăng lên do tốc độ truyền âm trong nước lớn hơn.', answer: true, explain: 'Đúng.' },
+              { key: 'c', criterion: 4, text: 'c) [Cấp độ 3] Giống như sóng âm, sóng điện từ cần có môi trường vật chất đàn hồi mới có thể truyền đi được.', answer: false, explain: 'Sai (sóng điện từ truyền được trong chân không).' },
+              { key: 'd', criterion: 3, text: 'd) [Cấp độ 3] Nếu ta nói to hơn (tăng biên độ dao động của nguồn âm lên gấp đôi), thì âm thanh truyền đi trong không khí nhanh hơn gấp đôi.', answer: false, explain: 'Sai (biên độ không làm đổi tốc độ truyền sóng).' }
+            ]
+          },
+          {
+            id: 'q11', tag: 'Câu 11 · Chương II – Bài 12, 13 (Giao thoa & Sóng dừng)',
+            items: [
+              { key: 'a', criterion: 0, text: 'a) [Cấp độ 1] Để quan sát được vân giao thoa ổn định trên mặt nước, hai nguồn sóng cần dao động cùng phương, cùng tần số và có độ lệch pha không đổi theo thời gian.', answer: true, explain: 'Đúng.' },
+              { key: 'b', criterion: 3, text: 'b) [Cấp độ 2] Tại điểm cực tiểu giao thoa (với hai nguồn cùng biên độ), hai sóng truyền tới gặp nhau ngược pha nên triệt tiêu nhau.', answer: true, explain: 'Đúng.' },
+              { key: 'c', criterion: 2, text: 'c) [Cấp độ 3] Trên sợi dây có sóng dừng ổn định, khoảng cách giữa hai nút sóng liên tiếp bằng một bước sóng λ.', answer: false, explain: 'Sai (khoảng cách giữa hai nút liên tiếp là λ/2).' },
+              { key: 'd', criterion: 1, text: 'd) [Cấp độ 2] Trong sóng dừng trên dây hai đầu cố định, các điểm nằm trên cùng một bó sóng dao động cùng pha với nhau.', answer: true, explain: 'Đúng.' }
+            ]
+          }
+        ],
+        part3: [
+          {
+            id: 'q12', tag: 'Cấp độ 1 · Chương I – Bài 3', criterion: 4,
+            text: 'Câu 12: Một bạn nói: "Khi vật dao động điều hoà đi qua vị trí cân bằng thì lực kéo về bằng 0, nên tại đó vật phải dừng lại". Em hãy phản biện ngắn gọn nhận định trên (1–2 câu).',
+            sample: 'Nhận định sai. Tại VTCB, lực kéo về và gia tốc bằng 0, nhưng tốc độ đạt cực đại nên theo quán tính vật tiếp tục đi qua VTCB.'
+          },
+          {
+            id: 'q13', tag: 'Cấp độ 2 · Chương I – Bài 6', criterion: 2,
+            text: 'Câu 13: Một chiếc xích đu sau khi được đẩy nhẹ sẽ dao động tắt dần rồi dừng hẳn. Hãy giải thích ngắn gọn vì sao biên độ của xích đu giảm dần theo thời gian, và cơ năng ban đầu của nó đã chuyển hoá thành dạng năng lượng nào.',
+            sample: 'Biên độ giảm dần vì lực cản không khí và ma sát ở trục treo sinh công âm, làm cơ năng chuyển hóa dần thành nhiệt năng.'
+          },
+          {
+            id: 'q14', tag: 'Cấp độ 4 · Chương II – Bài 12', criterion: 3,
+            text: 'Câu 14: Trong thí nghiệm giao thoa sóng trên mặt nước với hai nguồn kết hợp cùng biên độ, mô hình lí thuyết cho rằng tại các điểm cực tiểu giao thoa, mặt nước đứng yên hoàn toàn (biên độ bằng 0). Tuy nhiên, khi quan sát thực tế trong khay thí nghiệm, các vân cực tiểu vẫn dao động nhẹ. Hãy nêu hai nguyên nhân thực tế dẫn đến sự khác biệt này.',
+            sample: 'Thực tế: (1) khoảng cách từ điểm xét đến hai nguồn khác nhau nên độ suy giảm biên độ khác nhau, hai sóng tới không triệt tiêu hoàn toàn; (2) có sóng phản xạ từ thành khay và nhiễu loạn môi trường chồng chập lên.'
+          },
+          {
+            id: 'q15', tag: 'Cấp độ 3 · Chương II – Bài 13 / Chương I – Bài 6', criterion: 5,
+            text: 'Câu 15: Khi gảy một dây đàn ghi-ta, âm thanh nghe to hơn nhiều so với khi căng dây đàn đó ngoài không khí mà không có thùng đàn. Hiện tượng vật lí nào ở thùng đàn đã giúp âm thanh to hơn, và sự khuếch đại này có làm thay đổi cao độ (tần số) của nốt nhạc hay không? Giải thích ngắn gọn.',
+            sample: 'Do hiện tượng cộng hưởng của hộp đàn. Không làm thay đổi cao độ (tần số) vì tần số âm phát ra bằng tần số dao động của dây đàn.'
+          }
+        ]
+      },
+
+      exam2: {
+        name: 'Đề 2 – Chương III & IV (Điện trường & Dòng điện)',
+        introHtml: `
+          <h3 style="font-size:20px; margin-bottom:6px;">Đề 2: Chương III (Điện trường) &amp; Chương IV (Dòng điện. Mạch điện) · 15 câu · 27 đơn vị</h3>
+          <p style="font-size:16.5px; color:var(--ink-light);">Thời gian gợi ý: 25–30 phút. Phân tích kĩ điều kiện vật lí trước khi chọn đáp án và trả lời ngắn 2–3 câu ở Phần III.</p>`,
+        p1Title: 'PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (Câu 1 – Câu 6 | 6 đơn vị)',
+        p1Desc: 'Mỗi câu chỉ có một phương án đúng nhất; phân tích kĩ điều kiện vật lí trước khi chọn.',
+        p2Title: 'PHẦN II. ĐÚNG / SAI (Câu 7 – Câu 10 | 16 đơn vị)',
+        p2Desc: 'Trong mỗi câu, chọn Đúng hoặc Sai cho từng ý a, b, c, d (mỗi ý đúng = 1 đơn vị).',
+        p3Title: 'PHẦN III. TRẢ LỜI NGẮN (2–3 CÂU) (Câu 11 – Câu 15 | 5 đơn vị)',
+        p3Desc: 'Nêu rõ kết luận và căn cứ vật lí. Có thể dùng Gemini AI chấm tự động hoặc tự đối chiếu gợi ý.',
+        part1: [
+          {
+            id: 'q1', tag: 'Chương III – Tụ điện & Điện trường đều', criterion: 2,
+            text: 'Câu 1: Một tụ điện phẳng không khí được tích điện bằng nguồn một chiều có hiệu điện thế U, sau đó ngắt tụ khỏi nguồn. Người ta dùng tay cách điện kéo hai bản tụ ra xa nhau để khoảng cách tăng gấp đôi (bỏ qua sự phóng điện). Một bạn lập luận: "Theo công thức E = U/d, khi d tăng gấp đôi thì cường độ điện trường E giữa hai bản giảm một nửa, do đó lực hút tĩnh điện giữa hai bản tụ cũng giảm một nửa". Nhận xét nào sau đây đánh giá đúng bản chất lập luận trên?',
+            options: [
+              'Lập luận đúng hoàn toàn vì công thức E = U/d luôn nghiệm đúng trong mọi điện trường đều.',
+              'Sai ở chỗ E giảm một nửa nhưng lực hút giữa hai bản tụ lại giảm đi 4 lần.',
+              'Sai ngay từ đầu vì khi ngắt khỏi nguồn thì điện tích Q không đổi, kéo d tăng gấp đôi làm U tăng gấp đôi nên E và lực hút giữa hai bản không đổi.',
+              'Sai vì khi ngắt khỏi nguồn, điện tích trên hai bản tụ lập tức triệt tiêu nên E = 0.'
+            ],
+            answer: 2,
+            explain: 'Khi ngắt tụ khỏi nguồn, điện tích Q được bảo toàn. Kéo d → 2d làm C giảm một nửa nên U = Q/C tăng gấp đôi; do đó E = U/d không đổi và lực hút giữa hai bản tụ không đổi.'
+          },
+          {
+            id: 'q2', tag: 'Chương III – Định luật Coulomb', criterion: 3,
+            text: 'Câu 2: Hai quả cầu kim loại nhỏ giống hệt nhau, tích điện bằng nhau và cùng dấu q₁ = q₂ = +4 μC đặt cách nhau khoảng r trong chân không thì đẩy nhau với lực F. Nếu đưa hai quả cầu lại rất gần nhau sao cho khoảng cách giữa hai tâm chỉ bằng 2,5 lần bán kính mỗi quả cầu, kết luận nào sau đây là chính xác nhất?',
+            options: [
+              'Lực đẩy giữa hai quả cầu vẫn tính đúng bằng F = k|q₁q₂|/r² vì hai quả cầu đối xứng hình cầu.',
+              'Lực đẩy thực tế nhỏ hơn giá trị k|q₁q₂|/r² vì điện tích cùng dấu đẩy nhau dồn ra hai phía xa nhau của mỗi quả cầu, làm khoảng cách hiệu dụng giữa hai tâm điện tích lớn hơn r.',
+              'Lực đẩy thực tế lớn hơn giá trị k|q₁q₂|/r² vì mật độ điện tích tăng lên khi hai quả cầu lại gần.',
+              'Hai quả cầu sẽ hút nhau do hiện tượng hưởng ứng điện tích làm đổi dấu điện tích q₂.'
+            ],
+            answer: 1,
+            explain: 'Ở khoảng cách rất gần (2,5R), hai quả cầu không còn là điện tích điểm; điện tích cùng dấu đẩy nhau dồn ra hai phía ngoài nên khoảng cách hiệu dụng lớn hơn r, làm lực đẩy thực tế nhỏ hơn k|q₁q₂|/r².'
+          },
+          {
+            id: 'q3', tag: 'Chương III – Đường sức điện & Điện thế', criterion: 4,
+            text: 'Câu 3: Trong một điện trường bất kì (không nhất thiết đều), thả nhẹ một electron (q = −e < 0) không vận tốc đầu tại điểm M có đường sức điện đi qua là một đường cong. Nhận định nào sau đây đúng về chuyển động ngay sau đó của electron?',
+            options: [
+              'Electron chuyển động dọc theo đúng đường sức điện cong đi qua M về phía nơi có điện thế thấp hơn.',
+              'Electron chuyển động dọc theo đúng đường sức điện cong đi qua M về phía nơi có điện thế cao hơn.',
+              'Electron bắt đầu dịch chuyển theo hướng tiếp tuyến của đường sức tại M về phía nơi có điện thế cao hơn, nhưng quỹ đạo sau đó không trùng với đường sức cong.',
+              'Electron đứng yên tại M vì đường sức điện cong chứng tỏ điện trường không sinh công.'
+            ],
+            answer: 2,
+            explain: 'Tại M, lực điện F = −eE hướng theo tiếp tuyến đường sức và ngược chiều E (về nơi điện thế cao hơn), nhưng vì đường sức cong nên quán tính làm quỹ đạo tách khỏi đường sức cong.'
+          },
+          {
+            id: 'q4', tag: 'Chương IV – Cường độ dòng điện', criterion: 0,
+            text: 'Câu 4: Khi giải thích bản chất dòng điện trong kim loại, AI đưa ra phát biểu: "Vì tốc độ dịch chuyển có hướng (tốc độ trôi) của electron tự do trong dây dẫn kim loại chỉ vào cỡ vài phần trăm milimét trên giây, nên khi bật công tắc đèn ở cuối phòng, phải mất vài phút bóng đèn mới sáng". Lập luận phản bác nào sau đây chỉ ra đúng bản chất vật lí?',
+            options: [
+              'AI tính sai tốc độ trôi; thực tế các electron tự do lao đi trong dây dẫn với tốc độ gần bằng tốc độ ánh sáng 3·10⁸ m/s.',
+              'Tốc độ trôi của từng electron rất nhỏ, nhưng điện trường lan truyền dọc theo dây dẫn với tốc độ cỡ 3·10⁸ m/s làm toàn bộ electron tự do trong mạch đồng loạt dịch chuyển gần như tức thời.',
+              'Khi bật công tắc, các ion dương mạng tinh thể di chuyển ngược chiều với tốc độ lớn để bù đắp độ trễ của electron.',
+              'Dòng điện trong kim loại là dòng chuyển dời của sóng điện từ chứ không liên quan đến sự dịch chuyển của electron.'
+            ],
+            answer: 1,
+            explain: 'Tốc độ trôi của electron rất nhỏ, nhưng điện trường lan truyền dọc dây dẫn cỡ tốc độ ánh sáng làm toàn bộ electron tự do trên mạch đồng loạt dịch chuyển ngay lập tức.'
+          },
+          {
+            id: 'q5', tag: 'Chương IV – Định luật Ohm', criterion: 1,
+            text: 'Câu 5: Khảo sát đặc tuyến Vôn – Ampe của một bóng đèn dây tóc (điện trở phi tuyến tăng theo nhiệt độ), một học sinh đo được tại U₁ = 2 V thì I₁ = 0,2 A nên tính R₁ = 10 Ω; tại U₂ = 6 V thì I₂ = 0,4 A nên tính R₂ = 15 Ω. Học sinh kết luận: "Định luật Ohm I = U/R đã bị vi phạm vì U tăng 3 lần nhưng I chỉ tăng 2 lần". Đánh giá nào sau đây đúng?',
+            options: [
+              'Học sinh kết luận đúng vì định luật Ohm chỉ đúng khi U tăng bao nhiêu lần thì I phải tăng bấy nhiêu lần.',
+              'Học sinh nhầm lẫn: hệ thức R = U/I vẫn xác định điện trở tức thời ở mỗi trạng thái nhiệt độ, còn sự không tỉ lệ thuận của I và U là do điện trở R của dây tóc không giữ không đổi khi nhiệt độ tăng.',
+              'Số liệu đo bị sai vì điện trở của mọi vật dẫn kim loại phải giảm khi nhiệt độ tăng.',
+              'Định luật Ohm chỉ áp dụng cho đoạn mạch xoay chiều, không áp dụng cho dòng điện một chiều.'
+            ],
+            answer: 1,
+            explain: 'Định luật Ohm cho đoạn mạch đòi hỏi R = hằng số ở nhiệt độ không đổi. Với dây tóc bóng đèn, nhiệt độ tăng làm R tăng từ 10 Ω lên 15 Ω nên đồ thị (I – U) cong chứ không vi phạm định luật.'
+          },
+          {
+            id: 'q6', tag: 'Chương IV – Công suất mạch ngoài', criterion: 5,
+            text: 'Câu 6: Mắc một biến trở R vào hai cực của một nguồn điện có suất điện động E và điện trở trong r > 0. Một bạn cho rằng: "Theo công thức P = U²/R hoặc P = I²R, nếu giảm biến trở R tiến dần về 0 thì công suất tỏa nhiệt trên biến trở R sẽ tăng tiến tới vô hạn". Vì sao kết luận này sai?',
+            options: [
+              'Vì khi R → 0, hiệu điện thế mạch ngoài U = E − Ir cũng giảm dần về 0 (dòng điện bị giới hạn bởi I_max = E/r) nên công suất trên R giảm về 0 chứ không tăng vô hạn.',
+              'Vì khi R giảm thì suất điện động của nguồn điện giảm tỉ lệ thuận theo R.',
+              'Vì công thức P = I²R chỉ đúng khi điện trở trong r = 0.',
+              'Vì khi R → 0 thì toàn bộ nhiệt lượng tập trung ở mạch ngoài làm biến trở cháy ngay trước khi dòng điện thay đổi.'
+            ],
+            answer: 0,
+            explain: 'Khi R → 0 thì I → E/r hữu hạn và U = IR → 0 nên công suất mạch ngoài P = I²R = E²R/(R + r)² tiến về 0 chứ không tăng vô hạn.'
+          }
+        ],
+        part2: [
+          {
+            id: 'q7', tag: 'Câu 7 · Chương III – Điện tích điểm Q = +2·10⁻⁸ C, r = 30 cm',
+            items: [
+              { key: 'a', criterion: 0, text: 'a) Cường độ điện trường tại M có độ lớn là E = 2000 V/m và hướng ra xa điện tích Q.', answer: true, explain: 'Đúng (E = 9·10⁹·2·10⁻⁸ / 0,3² = 2000 V/m, Q > 0 nên hướng ra xa).' },
+              { key: 'b', criterion: 2, text: 'b) Nếu đặt tại M một điện tích thử q = −10⁻⁹ C thì lực điện tác dụng lên q hướng về phía Q.', answer: true, explain: 'Đúng (q < 0 nên F ngược chiều E, hướng về Q).' },
+              { key: 'c', criterion: 4, text: 'c) Nếu thay điện tích thử tại M bằng q\' = −2·10⁻⁹ C (tăng độ lớn gấp đôi) thì cường độ điện trường tại M giảm đi một nửa còn 1000 V/m.', answer: false, explain: 'Sai (E không phụ thuộc điện tích thử q).' },
+              { key: 'd', criterion: 0, text: 'd) Nếu lấy hoàn toàn điện tích thử ra khỏi điểm M thì tại M vẫn tồn tại điện trường của điện tích Q.', answer: true, explain: 'Đúng (điện trường tồn tại khách quan quanh Q).' }
+            ]
+          },
+          {
+            id: 'q8', tag: 'Câu 8 · Chương III – Tụ điện 10 μF – 50 V nạp ở U = 20 V',
+            items: [
+              { key: 'a', criterion: 2, text: 'a) Điện tích mà tụ tích được ở hiệu điện thế 20 V là Q = 2·10⁻⁴ C.', answer: true, explain: 'Đúng (Q = CU = 10·10⁻⁶ · 20 = 2·10⁻⁴ C).' },
+              { key: 'b', criterion: 2, text: 'b) Năng lượng điện trường tích trữ trong tụ lúc này là W = 2·10⁻³ J.', answer: true, explain: 'Đúng (W = 0,5·CU² = 0,5·10⁻⁵·20² = 2·10⁻³ J).' },
+              { key: 'c', criterion: 1, text: 'c) Con số 10 μF cho biết chỉ khi đặt đúng hiệu điện thế 50 V thì tụ mới có điện dung là 10 μF, còn ở 20 V điện dung chỉ bằng 4 μF.', answer: false, explain: 'Sai (điện dung C = 10 μF là thông số cố định của tụ, không đổi khi đổi U).' },
+              { key: 'd', criterion: 3, text: 'd) Nếu đặt vào hai bản tụ hiệu điện thế 80 V thì lớp điện môi bên trong tụ có nguy cơ bị đánh thủng làm hỏng tụ.', answer: true, explain: 'Đúng (80 V > U_gh = 50 V).' }
+            ]
+          },
+          {
+            id: 'q9', tag: 'Câu 9 · Chương IV – Suất điện động E và điện trở trong r',
+            items: [
+              { key: 'a', criterion: 0, text: 'a) Suất điện động của nguồn điện đặc trưng cho khả năng thực hiện công của nguồn điện và có đơn vị là Vôn (V).', answer: true, explain: 'Đúng.' },
+              { key: 'b', criterion: 2, text: 'b) Khi mạch ngoài hở (không có dòng điện chạy qua nguồn, I = 0), hiệu điện thế giữa hai cực của nguồn điện bằng suất điện động của nguồn.', answer: true, explain: 'Đúng (U = E − 0·r = E).' },
+              { key: 'c', criterion: 4, text: 'c) Khi nối nguồn với mạch ngoài kín có dòng điện I > 0 (và r > 0), hiệu điện thế mạch ngoài U = E − Ir luôn lớn hơn suất điện động của nguồn.', answer: false, explain: 'Sai (U = E − Ir < E khi r > 0, I > 0).' },
+              { key: 'd', criterion: 5, text: 'd) Hiện tượng đoản mạch xảy ra khi nối hai cực của nguồn điện bằng dây dẫn có điện trở rất nhỏ (R ≈ 0), làm cường độ dòng điện tăng rất lớn và có thể làm hỏng nguồn.', answer: true, explain: 'Đúng.' }
+            ]
+          },
+          {
+            id: 'q10', tag: 'Câu 10 · Chương IV – Phân tích số liệu thực hành pin cũ (I, U) cùng AI',
+            items: [
+              { key: 'a', criterion: 2, text: 'a) (Lần 1: 0,20 A – 1,30 V; Lần 2: 0,40 A – 1,10 V; Lần 3: 0,60 A – 0,90 V). Khi cường độ dòng điện mạch ngoài I tăng thì hiệu điện thế mạch ngoài U giảm tuyến tính.', answer: true, explain: 'Đúng.' },
+              { key: 'b', criterion: 3, text: 'b) Từ các cặp số liệu trên, điện trở trong của pin xác định được là r = 1,0 Ω.', answer: true, explain: 'Đúng (r = −ΔU/ΔI = (1,30 − 1,10)/(0,40 − 0,20) = 1,0 Ω).' },
+              { key: 'c', criterion: 3, text: 'c) Suất điện động của pin xác định từ bảng số liệu trên là E = 1,50 V.', answer: true, explain: 'Đúng (E = U₁ + I₁r = 1,30 + 0,20·1,0 = 1,50 V).' },
+              { key: 'd', criterion: 4, text: 'd) Nếu trong lần đo thứ 4 thu được I₄ = 0,80 A, U₄ = 0,73 V và AI đề nghị tự ý sửa thành 0,70 V để đường đồ thị (U – I) thẳng tuyệt đối thì học sinh nên đồng ý vì số liệu đẹp hơn.', answer: false, explain: 'Sai (không được tự ý chỉnh sửa số liệu đo thực nghiệm).' }
+            ]
+          }
+        ],
+        part3: [
+          {
+            id: 'q11', tag: 'Chương III – Công của lực điện', criterion: 4,
+            text: 'Câu 11: Một bạn học sinh cho rằng: "Nếu đưa một điện tích từ điểm M đến điểm N trong điện trường đều theo một đường gấp khúc dài gấp đôi đoạn thẳng MN thì công của lực điện cũng tăng gấp đôi". Nhận định này đúng hay sai? Giải thích ngắn gọn.',
+            sample: 'Nhận định trên sai. Lực tĩnh điện là lực thế nên công của lực điện (A_MN = qEd) chỉ phụ thuộc vào vị trí điểm đầu M và điểm cuối N (hình chiếu d lên phương đường sức), hoàn toàn không phụ thuộc hình dạng hay chiều dài đường đi.'
+          },
+          {
+            id: 'q12', tag: 'Chương III – Điện thế & Chuyển động electron', criterion: 2,
+            text: 'Câu 12: Khi một electron (q < 0) được thả nhẹ không vận tốc đầu trong một điện trường đều, nó sẽ tự dịch chuyển về phía nơi có điện thế cao hơn hay điện thế thấp hơn? Vì sao?',
+            sample: 'Electron sẽ tự dịch chuyển về phía nơi có điện thế cao hơn. Vì electron mang điện tích âm (q < 0) nên lực điện F = qE ngược chiều vectơ E, mà E luôn hướng từ nơi có điện thế cao sang nơi có điện thế thấp.'
+          },
+          {
+            id: 'q13', tag: 'Chương III – Tụ điện & Nguồn điện', criterion: 5,
+            text: 'Câu 13: Vì sao tụ điện không thể thay thế hoàn toàn pin điện hóa để duy trì dòng điện một chiều ổn định lâu dài trong mạch điện?',
+            sample: 'Tụ điện chỉ tích trữ năng lượng điện trường và phóng điện rất nhanh khi nối vào mạch kín nên hiệu điện thế giảm dần về 0. Pin điện hóa liên tục chuyển hóa hóa năng thành điện năng nhờ lực lạ để duy trì hiệu điện thế và dòng điện ổn định lâu dài.'
+          },
+          {
+            id: 'q14', tag: 'Chương IV – Công suất điện', criterion: 3,
+            text: 'Câu 14: Trên nhãn một bóng đèn có ghi 220 V – 60 W. Khi mắc bóng đèn này vào hiệu điện thế 110 V, một bạn tính công suất tiêu thụ của đèn là 30 W theo tỉ lệ bậc nhất. Theo em, kết quả đó đúng hay sai và công suất lí thuyết (khi coi điện trở đèn không đổi) bằng bao nhiêu?',
+            sample: 'Kết quả 30 W là sai. Công suất tiêu thụ tỉ lệ thuận với bình phương hiệu điện thế (P = U²/R) nên khi U giảm một nửa từ 220 V xuống 110 V (coi R không đổi) thì công suất giảm 4 lần, chỉ còn 60/4 = 15 W.'
+          },
+          {
+            id: 'q15', tag: 'Chương IV – Hiệu điện thế mạch ngoài', criterion: 1,
+            text: 'Câu 15: Khi mắc thêm nhiều thiết bị điện tiêu thụ công suất lớn vào cùng một ổ cắm ở gia đình, ta thường thấy đèn trong phòng hơi tối đi trong chốc lát. Hãy giải thích ngắn gọn hiện tượng này bằng công thức hiệu điện thế mạch ngoài U = E − Ir (với r là điện trở đường dây dẫn).',
+            sample: 'Khi bật thêm thiết bị công suất lớn, tổng cường độ dòng điện I chạy qua đường dây dẫn tăng lên làm độ giảm thế Ir trên điện trở dây dẫn tăng. Theo U = E − Ir, hiệu điện thế U đặt vào bóng đèn giảm xuống khiến đèn tối đi trong chốc lát.'
+          }
+        ]
+      }
+    };
+
+    const surveyQuestions = [
+      '1. Trước khi hỏi AI giải một bài tập hoặc giải thích hiện tượng Vật lí, tôi tự suy nghĩ và đưa ra dự đoán của riêng mình.',
+      '2. Tôi biết cách viết câu lệnh (prompt) yêu cầu AI gợi mở từng bước hoặc đặt câu hỏi phản biện thay vì chỉ chép đáp án cuối cùng.',
+      '3. Khi AI đưa ra một lời giải tự tin và mạch lạc, tôi vẫn đối chiếu lại với sách giáo khoa, công thức hoặc đơn vị đo để kiểm chứng.',
+      '4. Tôi từng phát hiện AI trả lời sai bản chất Vật lí hoặc áp dụng công thức thiếu điều kiện và biết cách chất vấn lại AI.',
+      '5. Khi dùng AI hỗ trợ tính toán số liệu thí nghiệm, tôi luôn kiểm tra lại phép tính và không bao giờ nhờ AI sửa số liệu đo cho "đẹp".',
+      '6. Sau khi trao đổi với AI, tôi tự diễn đạt lại kết luận khoa học bằng ngôn ngữ của mình kèm theo điều kiện áp dụng.'
+    ];
+
+    const sixSolutionsData = [
+      { num: 'Giải pháp 1', title: 'Xây dựng quy trình 5 bước ứng dụng AI phát triển tư duy phản biện', goal: 'Hình thành thói quen tự chủ nhận thức: Quan sát → Dự đoán độc lập → Hỏi AI có định hướng → Kiểm chứng → Tự viết kết luận.', criteria: 'Đặt câu hỏi · Kiểm chứng · Kết luận', tip: 'Luôn ghi dự đoán ra nháp trước khi mở AI để tránh hiệu ứng mỏ neo lệ thuộc.' },
+      { num: 'Giải pháp 2', title: 'Sử dụng AI để tạo những tình huống vật lí có vấn đề', goal: 'Kích thích tư duy nghi ngờ khoa học thông qua các nhận định chứa ngộ nhận phổ biến, thiếu hoặc thừa dữ kiện.', criteria: 'Nhận diện vấn đề · Đặt câu hỏi', tip: 'Yêu cầu AI lồng ghép ngộ nhận đời sống vào kiến thức bài học để học sinh bóc tách.' },
+      { num: 'Giải pháp 3', title: 'Tổ chức hoạt động “AI nói sai – Học sinh tìm đúng”', goal: 'Phá bỏ tâm lí tin tưởng tuyệt đối vào AI bằng cách cho học sinh tìm và sửa các lỗi sai tinh vi được cài sẵn trong lời giải.', criteria: 'Nhận diện vấn đề · Phân tích · Phản biện', tip: 'Thêm ràng buộc "Không tiết lộ chỗ sai trước khi học sinh đưa ra lập luận chứng minh".' },
+      { num: 'Giải pháp 4', title: 'Xây dựng mô hình tranh biện khoa học giữa học sinh và AI', goal: 'Rèn kỹ năng lập luận chặt chẽ, sử dụng bằng chứng công thức, đồ thị và phản ví dụ để bảo vệ quan điểm khoa học.', criteria: 'Phân tích · Phản biện · Kết luận', tip: 'Giao cho AI đóng vai bảo vệ một quan điểm phiến diện hoặc thiếu điều kiện giới hạn.' },
+      { num: 'Giải pháp 5', title: 'Sử dụng AI hỗ trợ phân tích kết quả thí nghiệm', goal: 'Rèn năng lực xử lí dữ liệu thực nghiệm, nhận diện điểm bất thường, phân tích sai số và giữ vững tính trung thực khoa học.', criteria: 'Phân tích · Kiểm chứng', tip: 'Luôn kèm lệnh cấm: "Không tự ý thay đổi hoặc bổ sung số liệu thực nghiệm gốc".' },
+      { num: 'Giải pháp 6', title: 'Xây dựng ngân hàng câu lệnh AI phát triển tư duy phản biện', goal: 'Cung cấp hệ thống mẫu prompt chuẩn hóa (Phát hiện sai lầm, Đối thoại phản biện, Kiểm chứng thông tin, Phân tích nhiều góc nhìn).', criteria: 'Đặt câu hỏi · Kiểm chứng · Kết luận', tip: 'Luôn kết thúc prompt bằng câu: "Không kết luận thay tôi, hãy đặt câu hỏi dẫn dắt".' }
+    ];
+
+    const criteriaNames = [
+      '1. Nhận diện vấn đề',
+      '2. Đặt câu hỏi',
+      '3. Phân tích',
+      '4. Kiểm chứng',
+      '5. Phản biện',
+      '6. Kết luận'
+    ];
+
+    // ==================== DỮ LIỆU KHO 4 CHƯƠNG – 26 BÀI – 156 VÍ DỤ ====================
+    const chaptersData = [
+      {
+        id: 'c1',
+        name: 'Chương I: Dao động',
+        range: 'Bài 1 – Bài 7 (7 bài · 42 ví dụ)',
+        desc: 'Dao động điều hòa, các đại lượng đặc trưng, vận tốc – gia tốc, năng lượng, dao động tắt dần, cưỡng bức và cộng hưởng.',
+        lessons: [
+          {
+            code: 'Bài 1', title: 'Dao động điều hòa',
+            keywords: ['x = Acos(ωt + φ)', 'Quỹ đạo L = 2A', 'Chu kì T độc lập A'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Cho x = 6cos(2πt) (cm). Dự đoán chu kì thay đổi thế nào khi tăng biên độ lên gấp đôi (12 cm) rồi thả nhẹ.', focus: 'T = 2π/ω = 1 s không phụ thuộc biên độ A; tăng A gấp đôi làm quãng đường 4A và tốc độ v_max = ωA cùng tăng gấp đôi nên thời gian một chu kì giữ nguyên.', prompt: 'Bạn là trợ lí học tập Vật lí 11. Cho x = 6cos(2πt) (cm). Hãy phân tích A, L, ω, T, f và giải thích vì sao tăng biên độ gấp đôi không làm đổi chu kì. Đặt 2 câu hỏi kiểm chứng để tôi tự đối chiếu.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Cả cành cây đu đưa trước gió và con lắc lò xo đều dao động điều hòa vì cùng chuyển động qua lại quanh VTCB; tăng biên độ gấp đôi thì chu kì tăng gấp đôi".', focus: 'Phân biệt dao động không tuần hoàn (cành cây trước gió) với dao động điều hòa dạng hàm sin/côsin; bác bỏ ngộ nhận chu kì tỉ lệ thuận với biên độ.', prompt: 'Hãy viết một nhận định ngắn chứa ngộ nhận đồng nhất mọi chuyển động qua lại với dao động điều hòa và nhầm sự phụ thuộc chu kì vào biên độ để học sinh Vật lí 11 phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'AI giải x = 6cos(2πt) (cm): biên độ 6 cm, chiều dài quỹ đạo 6 cm, chu kì T = 2 s, tại t = 0 vật ở x = 6 cm, tăng biên độ lên 12 cm thì T tăng gấp đôi.', focus: 'AI sai 3 điểm: quỹ đạo L = 2A = 12 cm (không phải 6 cm); T = 2π/(2π) = 1 s; chu kì T không phụ thuộc biên độ A.', prompt: 'Hãy giải bài đọc đại lượng từ x = 6cos(2πt) (cm), cố ý cài 2 lỗi về chiều dài quỹ đạo và chu kì. Không tiết lộ chỗ sai trước khi tôi phản biện.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện chủ đề: "Khi tăng biên độ dao động điều hòa, quãng đường 4A dài hơn nên chu kì dao động bắt buộc phải tăng".', focus: 'Chỉ xét quãng đường mà bỏ qua sự gia tăng tỉ lệ của tốc độ dao động là suy luận phiến diện; trong giới hạn đàn hồi (và góc nhỏ α₀ ≤ 10°), T không phụ thuộc A.', prompt: 'Đóng vai chuyên gia Vật lí bảo vệ quan điểm "tăng biên độ làm chu kì tăng vì quãng đường dài hơn". Đưa ra 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng đo thời gian N = 10 dao động toàn phần qua 5 lần: 12,04 s; 11,98 s; 12,02 s; 12,00 s; 12,01 s.', focus: 'T_tb = 1,201 s, f_tb ≈ 0,833 Hz; đo 10 chu kì liên tiếp giúp giảm sai số phản xạ bấm đồng hồ; giữ nguyên số liệu gốc.', prompt: 'Từ 5 lần đo thời gian N = 10 dao động: 12,04; 11,98; 12,02; 12,00; 12,01 s, hãy tính T, f từng lần, T_tb và phân tích nguồn sai số. Không tự ý sửa số liệu đo.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng mệnh đề ghép về dao động tuần hoàn và mối liên hệ giữa biên độ với chu kì.', focus: 'Tách từng vế mệnh đề, đối chiếu định nghĩa dao động điều hòa x = Acos(ωt + φ) và điều kiện áp dụng.', prompt: 'Hãy phân tích nhận định "Mọi dao động lặp lại đều là dao động điều hòa và tăng biên độ gấp đôi thì chu kì tăng gấp đôi" theo tính chính xác và ngoại lệ. Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 2', title: 'Mô tả dao động điều hòa',
+            keywords: ['A, T, f, ω', 'Pha ban đầu φ', 'Độ lệch pha Δφ'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Cho x₁ = 4cos(5πt − π/3) và x₂ = 4cos(5πt + 2π/3) (cm); đồ thị (x – t) có 2 lần liên tiếp qua VTCB cách nhau 0,25 s.', focus: 'Hai lần liên tiếp qua VTCB cách nhau T/2 = 0,25 s ⇒ T = 0,5 s; độ lệch pha Δφ = |2π/3 − (−π/3)| = π rad (ngược pha).', prompt: 'Hướng dẫn cách đọc chu kì T từ đồ thị (x – t) và tính độ lệch pha giữa x₁ = 4cos(5πt − π/3) và x₂ = 4cos(5πt + 2π/3). Đặt 2 câu hỏi để tôi tự kiểm tra.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định hai con lắc cùng biên độ 4 cm, cùng tần số thì luôn đồng pha, và 2 lần liên tiếp qua VTCB là 1 chu kì (0,25 s).', focus: 'Cùng A và f chưa đủ để đồng pha vì còn phụ thuộc pha ban đầu φ; một chu kì phải lặp lại cả vị trí và hướng chuyển động.', prompt: 'Tạo tình huống có vấn đề chứa ngộ nhận đọc nhầm T/2 thành T trên đồ thị (x – t) và đồng nhất cùng biên độ với đồng pha để học sinh phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'AI tính độ lệch pha của x₁, x₂ trên bằng 2π/3 − π/3 = π/3 rad và kết luận hai dao động lệch pha π/3.', focus: 'Sai dấu đại số khi trừ pha âm: Δφ = |2π/3 − (−π/3)| = π rad ⇒ hai dao động ngược pha.', prompt: 'Phân tích pha ban đầu và độ lệch pha của x₁ = 4cos(5πt − π/3) và x₂ = 4cos(5πt + 2π/3), cố ý sai dấu pha âm. Chờ tôi tìm lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "hai vật dao động điều hòa có cùng chu kì thì luôn đi qua vị trí cân bằng cùng một lúc".', focus: 'Cùng chu kì chỉ đảm bảo cùng nhịp lặp lại sau mỗi T; thời điểm qua VTCB phụ thuộc vào pha dao động (ωt + φ).', prompt: 'Bảo vệ quan điểm "hai dao động cùng chu kì luôn qua VTCB cùng lúc" bằng 3 luận điểm và đặt 3 câu hỏi cho tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 lần đọc thời điểm hai lần liên tiếp qua VTCB (t₁, t₂) từ cảm biến: (0,10; 0,60), (0,11; 0,61), (0,09; 0,60), (0,10; 0,61), (0,10; 0,59) s.', focus: 'T = 2(t₂ − t₁) ⇒ T_tb = 1,004 s, f_tb ≈ 0,996 Hz; phân tích sai số đọc điểm cắt trục hoành trên đồ thị.', prompt: 'Từ 5 cặp (t₁, t₂) hai lần liên tiếp qua VTCB trên, hãy tính T/2, T, f trung bình và phân tích sai số cảm biến. Không sửa số liệu gốc.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phát hiện lỗi sai trong bài đọc chu kì và xác định trạng thái pha từ phương trình dao động.', focus: 'Kiểm tra hai lần qua VTCB cách nhau T/2 và điều kiện đồng pha (φ₁ = φ₂), ngược pha (φ₁ = φ₂ ± π).', prompt: 'Giải bài xác định T và trạng thái pha từ x₁ = 5cos(2,5πt) và x₂ = 5cos(2,5πt + π), cố ý cài 1 lỗi về chu kì hoặc độ lệch pha. Chỉ gợi ý khi tôi yêu cầu.' }
+            ]
+          },
+          {
+            code: 'Bài 3', title: 'Vận tốc, gia tốc trong dao động điều hòa',
+            keywords: ['v = −ωAsin(ωt + φ)', 'a = −ω²x', 'Đồ thị (x, v, a)'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Cho x = 5cos(4πt) (cm). Dự đoán giá trị v, a tại biên và VTCB, cùng tính chất nhanh/chậm dần khi đi từ VTCB ra biên.', focus: 'Tại biên: v = 0, |a|_max = ω²A; tại VTCB: |v|_max = ωA, a = 0; đi từ VTCB ra biên chuyển động chậm dần (v·a < 0).', prompt: 'Thiết lập v(t), a(t) và a = −ω²x cho x = 5cos(4πt) (cm), phân tích v, a tại biên và VTCB. Đặt 2 câu hỏi để tôi tự kiểm tra.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Tại biên vật dừng lại tức thời (v = 0) nên gia tốc bằng 0; tại VTCB tốc độ lớn nhất nên gia tốc cũng cực đại".', focus: 'Nếu ở biên cả v = 0 và a = 0 thì vật đứng yên mãi; thực tế độ dốc đồ thị (v – t) cực đại tại biên nên |a| đạt cực đại hướng về VTCB.', prompt: 'Viết nhận định sai nhầm v = 0 kéo theo a = 0 tại vị trí biên để học sinh dùng công thức và đồ thị phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'AI phân tích x = 5cos(4πt): viết đúng v_max = 20π cm/s nhưng kết luận gia tốc cùng pha với li độ và đi ra biên là nhanh dần.', focus: 'Dấu trừ trong a = −ω²x chứng tỏ a ngược pha với x; đi từ VTCB ra biên dương thì v > 0 còn a < 0 nên chậm dần.', prompt: 'Phân tích pha và chiều của x, v, a với x = 5cos(4πt) (cm), cố ý cài lỗi pha của gia tốc hoặc tính nhanh/chậm dần. Không báo trước lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "khi vật đi từ biên về VTCB, tốc độ tăng dần nên độ lớn gia tốc cũng tăng theo".', focus: 'Khi về VTCB, |x| giảm về 0 nên |a| = ω²|x| giảm dần về 0 dù tốc độ tăng (chuyển động nhanh dần nhưng không đều).', prompt: 'Bảo vệ quan điểm "tốc độ tăng khi về VTCB nên độ lớn gia tốc cũng tăng". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng dữ liệu cảm biến vị trí (t; x; v; a) tại các thời điểm 0,00; 0,05; 0,10; 0,125; 0,25 s.', focus: 'Kiểm tra dấu ngược nhau giữa x và a, kiểm tra v = 0 tại x = ±5 cm và phân tích sai số tính gần đúng Δx/Δt.', prompt: 'Kiểm tra tính nhất quán về dấu và độ lớn giữa x, v, a trong bảng dữ liệu cảm biến sau và phân tích sai số khi lấy Δt hữu hạn. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Đối thoại phản biện về mối liên hệ độ dốc tiếp tuyến giữa đồ thị (x – t), (v – t) và (a – t).', focus: 'Sử dụng đồ thị hình sin trong bài học để chứng minh v sớm pha π/2 so với x và a ngược pha với x.', prompt: 'Đóng vai người đối lập bảo vệ ý kiến "tại biên cả vận tốc và gia tốc đều bằng 0". Đặt câu hỏi khó buộc tôi dùng đồ thị chứng minh.' }
+            ]
+          },
+          {
+            code: 'Bài 4', title: 'Bài tập về dao động điều hòa',
+            keywords: ['Lập phương trình', 'A = √(x² + v²/ω²)', 'Dấu pha ban đầu φ'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Vật dao động chu kì T = 0,5 s, lúc t = 0 qua VTCB theo chiều dương với tốc độ 40π cm/s. Lập phương trình dao động.', focus: 'ω = 4π rad/s, A = 10 cm; qua VTCB chiều dương (v₀ > 0) nên φ = −π/2 rad (không phải +π/2).', prompt: 'Hướng dẫn lập phương trình dao động khi T = 0,5 s, t = 0 qua VTCB chiều dương với v₀ = 40π cm/s. Hỏi lại tôi 2 câu kiểm tra dấu φ và đơn vị A.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI giải bài trên chọn φ = +π/2 từ cos(φ) = 0 và quên đổi đơn vị ra x = 10cos(4πt + π/2) (m).', focus: 'Thế ngược φ = +π/2 vào v₀ = −ωAsin(φ) cho v₀ < 0 (trái chiều dương); v_max = 40π cm/s thì A = 10 cm = 0,1 m.', prompt: 'Lập lời giải bài viết phương trình dao động điều hòa có cài lỗi chọn nhầm dấu pha ban đầu φ và đơn vị để học sinh kiểm chứng.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Cho ω = 10 rad/s, x = 3 cm, |v| = 40 cm/s. AI tính A = x + v/ω = 3 + 40/10 = 7 cm và v_max = 70 cm/s.', focus: 'Công thức chuẩn A = √(x² + v²/ω²) = √(9 + 16) = 5 cm ⇒ v_max = 50 cm/s; AI tự ý bỏ bình phương và căn.', prompt: 'Giải bài tìm A khi biết ω = 10 rad/s, x = 3 cm, |v| = 40 cm/s, cố ý biến đổi sai hệ thức độc lập thời gian. Không chỉ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "khi biết A, ω, chỉ cần biết li độ ban đầu x₀ tại t = 0 là xác định duy nhất pha ban đầu φ".', focus: 'Trừ hai vị trí biên (x₀ = ±A), mọi li độ khác đều có 2 chiều chuyển động nên cần thêm dấu của vận tốc ban đầu v₀.', prompt: 'Bảo vệ quan điểm "chỉ cần biết x₀ là tìm được duy nhất φ từ cos(φ) = x₀/A". Nêu 3 luận điểm và chờ tôi đưa phản ví dụ.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 cặp đo (x, |v|) qua cổng quang điện với ω = 10 rad/s để kiểm nghiệm A = √(x² + v²/ω²).', focus: 'Kiểm tra A_tb ≈ 5,00 cm không đổi tại mọi vị trí và phân tích sai số đo tốc độ tức thời.', prompt: 'Kiểm tra giá trị A từ 5 cặp đo (x, |v|) với ω = 10 rad/s, đánh giá độ nghiệm đúng hệ thức độc lập thời gian và nguồn sai số. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phân tích 3 cách tìm pha ban đầu φ (lượng giác, liên hệ tròn đều, đồ thị x – t).', focus: 'So sánh ưu điểm, giả định và lỗi dễ mắc của từng phương pháp khi t = 0 qua VTCB theo chiều âm.', prompt: 'Đưa ra 3 cách tiếp cận khác nhau để lập phương trình dao động (A = 4 cm, ω = 4π, t = 0 qua VTCB chiều âm), nêu giới hạn từng cách để tôi so sánh.' }
+            ]
+          },
+          {
+            code: 'Bài 5', title: 'Động năng. Thế năng. Chuyển hóa năng lượng',
+            keywords: ['W = ½mω²A²', 'Tần số năng lượng 2f', 'Bảo toàn cơ năng'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Con lắc lò xo lí tưởng dao động với tần số f. Dự đoán quy luật biến thiên của Wđ, Wt, W và tần số biến thiên năng lượng.', focus: 'Cơ năng W bảo toàn; trong 1 chu kì T vật qua VTCB 2 lần và ra biên 2 lần nên Wđ, Wt biến thiên với chu kì T/2 (tần số 2f).', prompt: 'Viết biểu thức Wđ, Wt, W của con lắc lò xo lí tưởng và giải thích từ đồ thị năng lượng vì sao Wđ, Wt biến thiên với tần số 2f. Đặt 2 câu hỏi cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI cho rằng cơ năng cực đại ở VTCB, bằng 0 ở biên, và Wđ, Wt biến thiên cùng tần số f của li độ.', focus: 'Nhầm cơ năng W với động năng Wđ (ở biên Wđ = 0 nhưng W = Wt_max); tần số biến thiên năng lượng là 2f.', prompt: 'Viết nhận định sai nhầm cơ năng với động năng và nhầm tần số biến thiên năng lượng bằng f để học sinh phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Vật m = 200 g, f = 2 Hz, A = 5 cm. AI thay nguyên gam, cm tính ra W = 400 000 J và chu kì động năng là 0,5 s.', focus: 'Phát hiện sự phi lí thực tế (400 000 J cho vật 200 g); đổi chuẩn SI ra W = 0,04 J và chu kì động năng T/2 = 0,25 s.', prompt: 'Tính cơ năng và chu kì biến thiên động năng (m = 200 g, f = 2 Hz, A = 5 cm), cố ý để ra giá trị phi thực tế và sai chu kì năng lượng. Chờ tôi bắt lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "động năng và thế năng xuất phát từ dao động điều hòa tần số f nên biến thiên cùng tần số f".', focus: 'Vì Wđ ∝ v² và Wt ∝ x² luôn không âm nên mỗi chu kì T có 2 đỉnh cực đại ⇒ tần số 2f.', prompt: 'Bảo vệ quan điểm "động năng và thế năng biến thiên cùng tần số f với li độ". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng đo (x, |v|) thực tế của con lắc lò xo k = 20 N/m, m = 0,2 kg thấy tổng W giảm nhẹ từ 0,100 J xuống 0,094 J.', focus: 'Giải thích cơ năng giảm nhẹ do ma sát/lực cản chuyển hóa thành nhiệt năng; giữ trung thực số liệu thực nghiệm.', prompt: 'Kiểm tra bảng tính Wt, Wđ, W của con lắc lò xo và giải thích vì sao tổng cơ năng giảm nhẹ từ 0,100 J xuống 0,094 J. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng điều kiện bảo toàn cơ năng và tần số biến thiên năng lượng.', focus: 'Xác định điều kiện "bỏ qua ma sát" và kiểm tra 4 lần Wđ = Wt trong một chu kì.', prompt: 'Phân tích nhận định "Cơ năng trong mọi dao động cơ luôn không đổi và Wđ biến thiên với chu kì T" theo điều kiện áp dụng và ngoại lệ. Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 6', title: 'Dao động tắt dần, cưỡng bức. Cộng hưởng',
+            keywords: ['Tắt dần do lực cản', 'Tần số cưỡng bức f', 'Cộng hưởng f = f₀'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Hệ có tần số riêng f₀ = 4 Hz chịu ngoại lực tần số f thay đổi từ 1 đến 8 Hz. Dự đoán f ổn định và biên độ khi giảm lực cản.', focus: 'Dao động cưỡng bức ổn định có tần số bằng f ngoại lực; cộng hưởng tại f = f₀ = 4 Hz; lực cản càng nhỏ biên độ cộng hưởng càng lớn nhưng hữu hạn.', prompt: 'Phân biệt dao động tắt dần, cưỡng bức và cộng hưởng về tần số, biên độ và vai trò lực cản. Đặt 2 câu hỏi để tôi tự kiểm chứng.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Dao động cưỡng bức luôn có tần số bằng f₀; khi f >> f₀ thì cộng hưởng càng mạnh; cộng hưởng luôn có hại".', focus: 'Sai cả 3: f_cb = f; cộng hưởng tại f = f₀ (f >> f₀ biên độ giảm); cộng hưởng có cả lợi (hộp đàn, lò vi sóng) và hại (sập cầu Tacoma).', prompt: 'Viết nhận định sai về tần số dao động cưỡng bức, điều kiện cộng hưởng và tác hại của cộng hưởng để học sinh phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Hệ f₀ = 4 Hz chịu ngoại lực f = 5 Hz. AI nói hệ dao động ổn định ở 4 Hz và vì 5 > 4 nên đã "vượt ngưỡng cộng hưởng cực mạnh".', focus: 'Hệ dao động ổn định ở tần số ngoại lực f = 5 Hz; vì f ≠ f₀ nên chưa xảy ra cộng hưởng.', prompt: 'Xét hệ f₀ = 4 Hz chịu ngoại lực tần số f = 5 Hz, cố ý nhầm tần số dao động ổn định và điều kiện cộng hưởng. Không tiết lộ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "khi xảy ra cộng hưởng (f = f₀), biên độ dao động của hệ tăng lên vô hạn".', focus: 'Thực tế luôn có ma sát; biên độ đạt cực đại hữu hạn khi tốc độ cung cấp năng lượng bằng tốc độ tiêu hao do ma sát.', prompt: 'Đóng vai người bảo vệ quan điểm "khi f = f₀ biên độ cộng hưởng tăng vô hạn". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Hai bảng số liệu: (1) biên độ tắt dần trong không khí vs nước; (2) biên độ cưỡng bức theo f quanh f₀ = 2,50 Hz.', focus: 'So sánh tốc độ giảm biên độ theo độ lớn lực cản và xác định đỉnh cộng hưởng tại f = 2,50 Hz.', prompt: 'Phân tích 2 bảng số liệu tắt dần và cộng hưởng (f₀ = 2,50 Hz), xác định đỉnh cộng hưởng và đề xuất cách đo mịn hơn. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Đối thoại phản biện về nhận định "dao động tắt dần nghĩa là vật luôn chuyển động chậm dần".', focus: 'Phân biệt biên độ giảm dần theo chu kì với tốc độ tức thời trong mỗi nửa chu kì (vẫn nhanh dần khi về VTCB).', prompt: 'Đóng vai người bảo vệ ý kiến "dao động tắt dần nghĩa là vật luôn chuyển động chậm dần". Đặt câu hỏi khó để tôi phản bác.' }
+            ]
+          },
+          {
+            code: 'Bài 7', title: 'Bài tập về sự chuyển hóa năng lượng',
+            keywords: ['Wt/W = (x/A)²', 'Wđ = Wt tại ±A/√2', 'Máy đo địa chấn'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Vật dao động với A = 8 cm, W = 0,16 J. Dự đoán Wt, Wđ tại x = 4 cm (A/2) và vị trí Wđ = Wt.', focus: 'Wt/W = (x/A)² = 1/4 ⇒ Wt = 0,04 J (25%), Wđ = 0,12 J (75%); Wđ = Wt tại x = ±A/√2 ≈ ±5,66 cm.', prompt: 'Hướng dẫn lập tỉ số Wt/W theo x/A và đặt 2 câu hỏi giúp tôi tự tính Wt, Wđ tại x = A/2 và tìm vị trí Wđ = Wt.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI giải bài trên: "Vì x = 4 cm = A/2 nên thế năng bằng một nửa cơ năng (0,08 J) và bằng động năng".', focus: 'Bác bỏ lỗi dùng tỉ lệ bậc nhất theo x; thế năng tỉ lệ bình phương li độ x² nên chỉ bằng 1/4 cơ năng.', prompt: 'Tạo lời giải bài toán năng lượng tại x = A/2 mắc lỗi tỉ lệ bậc nhất để học sinh chứng minh sai bằng công thức và đồ thị.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Cho A = 10 cm, W = 0,2 J. AI tính Wt(5 cm) = 0,1 J rồi suy luôn vị trí Wđ = Wt là x = ±5 cm.', focus: 'Sửa theo quan hệ bậc hai: tại x = 5 cm có Wt = 0,05 J, Wđ = 0,15 J; Wđ = Wt tại x = ±5√2 ≈ ±7,07 cm.', prompt: 'Giải bài tìm Wt, Wđ tại x = 5 cm (A = 10 cm, W = 0,2 J) và vị trí Wđ = Wt, cố ý cài lỗi bậc nhất. Không chỉ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "trong mọi dao động, khi đi từ VTCB ra biên thì độ tăng thế năng luôn bằng độ giảm động năng".', focus: 'Chỉ đúng khi bỏ qua lực cản/ma sát; trong dao động tắt dần độ tăng thế năng nhỏ hơn độ giảm động năng do hao hụt nhiệt.', prompt: 'Bảo vệ quan điểm "độ tăng thế năng luôn bằng độ giảm động năng trong mọi dao động". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng đo Wt, Wđ tại x = 0; 5,0; 7,1; 10,0 cm (A = 10,0 cm, W₀ = 0,200 J) kiểm chứng Wt/W = (x/A)².', focus: 'Đối chiếu tỉ số thực nghiệm (0,00; 0,25; 0,51; 0,98) với lí thuyết và giải thích độ hụt tổng năng lượng 0,004 J.', prompt: 'So sánh tỉ số thực nghiệm Wt/W₀ với (x/A)² trong bảng số liệu và giải thích vì sao tổng Wt + Wđ giảm nhẹ. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phát hiện lỗi lập luận về nguyên lí hoạt động của máy đo địa chấn (tần số động đất 30–40 Hz).', focus: 'Tần số riêng của hệ vật nặng – lò xo trong máy đo địa chấn phải rất nhỏ hơn 30–40 Hz để tránh cộng hưởng làm hỏng máy.', prompt: 'Giải thích vì sao tần số riêng máy đo địa chấn phải rất nhỏ so với tần số động đất 30–40 Hz, cố ý cài 1 lập luận sai về cộng hưởng. Chờ tôi tìm lỗi.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'c2',
+        name: 'Chương II: Sóng',
+        range: 'Bài 8 – Bài 15 (8 bài · 48 ví dụ)',
+        desc: 'Mô tả sóng, sóng ngang – sóng dọc, sóng điện từ, giao thoa Y-âng, sóng dừng và thực hành đo tần số, tốc độ âm.',
+        lessons: [
+          {
+            code: 'Bài 8', title: 'Mô tả sóng',
+            keywords: ['λ = vT = v/f', 'v phụ thuộc môi trường', 'Đồ thị (u – x)'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Miếng xốp C trên mặt nước chỉ nhấp nhô tại chỗ. Dự đoán v và λ thay đổi thế nào khi tăng tần số nguồn f trên cùng dây.', focus: 'Sóng truyền năng lượng, không truyền vật chất; v do môi trường quyết định nên không đổi, tăng f làm bước sóng λ = v/f giảm.', prompt: 'Đưa ra các quan điểm khác nhau về mối liên hệ giữa f, λ, v khi tăng tần số nguồn trên cùng sợi dây để tôi tự kiểm chứng.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Các phần tử nước bị cuốn theo sóng; tăng tần số nguồn thì tốc độ sóng tăng còn bước sóng không đổi".', focus: 'Phần tử dao động tại chỗ; khi lắc nhanh hơn các gợn sóng sát nhau hơn chứng tỏ bước sóng λ giảm còn tốc độ v không đổi.', prompt: 'Viết nhận định chứa ngộ nhận cho rằng sóng cuốn vật chất đi theo và tăng tần số làm tăng tốc độ sóng để tôi phân tích.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Cho f = 5 Hz, A = 2 cm, λ = 20 cm. AI nói 1 chu kì sóng đi 2λ = 40 cm và phần tử dây dao động tốc độ không đổi 100 cm/s.', focus: '1 chu kì sóng đi đúng 1λ = 20 cm; tốc độ truyền sóng v = 100 cm/s khác tốc độ dao động phần tử (biến thiên, v_max ≈ 62,8 cm/s).', prompt: 'Giải bài sóng f = 5 Hz, A = 2 cm, λ = 20 cm, cố ý đồng nhất tốc độ truyền sóng với tốc độ dao động phần tử. Không chỉ chỗ sai trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI dùng v = λf bảo vệ quan điểm "tần số nguồn càng lớn thì sóng truyền càng nhanh".', focus: 'AI ngầm coi λ không đổi; dẫn chứng dàn nhạc: nốt cao và nốt trầm phát cùng lúc đến tai khán giả cùng lúc chứng tỏ v không phụ thuộc f.', prompt: 'Dùng công thức v = λf để bảo vệ quan điểm "tăng f làm v tăng". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Đo khoảng cách d giữa 5 ngọn sóng liên tiếp (f = 20 Hz) qua 5 lần: 8,40; 8,64; 8,16; 8,48; 8,32 cm.', focus: '5 ngọn sóng liên tiếp ứng với 4 bước sóng (λ = d/4 = 2,10 cm, v_tb = 42,0 cm/s); không chia cho 5.', prompt: 'Từ 5 lần đo khoảng cách 5 ngọn sóng liên tiếp (f = 20 Hz): 8,40; 8,64; 8,16; 8,48; 8,32 cm, tính λ, v trung bình và sai số. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phân tích nhiều góc nhìn giải thích hiện tượng chiếc phao nhấp nhô tại chỗ dù sóng chạy vào bờ.', focus: 'Loại giả thuyết dòng chảy, chọn cơ chế dao động quanh VTCB và truyền dao động qua lực liên kết đàn hồi.', prompt: 'Đưa 3 cách giải thích khác nhau cho việc phao chỉ nhấp nhô tại chỗ khi sóng truyền qua, nêu giả định và giới hạn từng cách để tôi chọn.' }
+            ]
+          },
+          {
+            code: 'Bài 9', title: 'Sóng ngang, sóng dọc, sự truyền năng lượng',
+            keywords: ['Sóng ngang ⊥', 'Sóng dọc //', 'Truyền năng lượng'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'So sánh sóng trên dây rung thẳng đứng với sóng âm trong không khí. Dự đoán loại sóng và sự truyền vật chất.', focus: 'Sóng dây là sóng ngang (⊥); sóng âm trong không khí là sóng dọc (nén – dãn trùng phương truyền); sóng truyền năng lượng, không truyền vật chất.', prompt: 'Giải thích sóng ngang, sóng dọc và cơ chế truyền năng lượng của sóng cơ. Đặt 2 câu hỏi để tôi tự phân loại sóng âm.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI cho rằng sóng âm truyền ngang mặt đất nên là sóng ngang, và năng lượng truyền đi nhờ sóng cuốn phần tử khí/nước đi theo.', focus: 'Nhầm "phương nằm ngang" với "sóng ngang"; sóng âm là sóng dọc; năng lượng truyền nhờ lực liên kết giữa các phần tử lân cận.', prompt: 'Viết nhận định sai nhầm sóng âm truyền ngang là sóng ngang và sóng cuốn vật chất đi theo để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Dây ngang rung đứng f = 2 Hz, A = 2 cm, λ = 0,5 m. AI nói sóng âm là sóng ngang và sau 1 chu kì phần tử dây đi xa 50 cm.', focus: 'Sóng âm là sóng dọc; sau 1 chu kì sóng đi 50 cm còn phần tử dây đi quãng đường 4A = 8 cm rồi trở về đúng chỗ cũ (độ dời = 0).', prompt: 'Phân tích sóng trên dây (f = 2 Hz, A = 2 cm, λ = 0,5 m) và sóng âm, cố ý cài lỗi về sóng dọc và quãng đường phần tử dây. Chờ tôi sửa.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "phải có vật chất di chuyển theo sóng thì năng lượng mới truyền đi được".', focus: 'Dùng bằng chứng sợi chỉ buộc vào vòng lò xo slinky và nút chai trên mặt nước: phần tử chỉ dao động quanh VTCB.', prompt: 'Bảo vệ quan điểm "phải có vật chất di chuyển theo sóng thì năng lượng mới truyền đi được". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng đo tốc độ xung ngang/dọc trên lò xo dài 3,0 m và biên độ giảm dần theo khoảng cách d (6,0 xuống 4,0 cm).', focus: 'Biên độ giảm theo khoảng cách chứng tỏ năng lượng sóng giảm dần do ma sát/tỏa nhiệt trong quá trình lan truyền.', prompt: 'Tính tốc độ trung bình từ bảng đo sóng ngang/dọc trên lò xo 3,0 m và giải thích ý nghĩa việc biên độ giảm theo khoảng cách. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng nhận định "vặn loa to hơn thì tần số tăng và mọi sóng cơ trong không khí đều nghe được".', focus: 'Biên độ gắn với độ to, tần số gắn với độ cao; tai người chỉ nghe được âm có tần số từ 16 Hz đến 20 000 Hz.', prompt: 'Phân tích nhận định "Khi vặn loa to hơn thì tần số sóng âm tăng và mọi sóng cơ đều nghe được" theo cơ sở khoa học. Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 10', title: 'Thực hành: Đo tần số của sóng âm',
+            keywords: ['Dao động kí điện tử', 'SEC/DIV & VOLTS/DIV', 'Ngưỡng nghe 16–20000 Hz'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Âm thoa 440 Hz nối micro vào dao động kí; 5 chu kì liên tiếp chiếm 11,4 ms. Tự tính T và f trước khi hỏi AI.', focus: 'T = 11,4/5 = 2,28 ms = 2,28·10⁻³ s ⇒ f ≈ 439 Hz, khớp 440 Hz; tránh lỗi quên chia 5 ra 88 Hz.', prompt: 'Trình bày cách tính tần số âm thoa trên dao động kí khi 5 chu kì chiếm 11,4 ms và đặt 2 câu hỏi giúp tôi kiểm tra đơn vị.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Vặn tăng âm lượng làm đồ thị cao hơn nên tần số tăng; đổi SEC/DIV thấy nhiều đỉnh hơn tức là tần số nguồn đã tăng".', focus: 'Tăng âm lượng chỉ tăng biên độ (VOLTS/DIV); số đỉnh hiển thị phụ thuộc thang thời gian SEC/DIV, không đổi tần số nguồn.', prompt: 'Viết nhận định sai khi đọc màn hình dao động kí (nhầm chiều cao đồ thị với tần số, bỏ qua nút SEC/DIV) để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Thang SEC/DIV = 0,5 ms/ô, 1 chu kì chiếm 4 ô. AI tính T = 2 ms rồi suy f = 1/2 = 0,5 Hz.', focus: '0,5 Hz thuộc hạ âm tai không nghe được (mâu thuẫn thực tế nghe rõ âm từ loa); đổi 2 ms = 2·10⁻³ s cho f = 500 Hz.', prompt: 'Giải bài đo tần số âm trên dao động kí có SEC/DIV = 0,5 ms/ô, 1 chu kì = 4 ô, cố ý để ra tần số mâu thuẫn ngưỡng nghe. Không tiết lộ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "trên màn hình dao động kí, dạng sóng có nhiều chu kì hơn thì tần số âm chắc chắn lớn hơn".', focus: 'Phản ví dụ: âm 440 Hz (thang 1 ms/ô) hiện 4,4 chu kì, còn âm 880 Hz (thang 0,2 ms/ô) chỉ hiện 1,8 chu kì ⇒ phải cùng thang SEC/DIV.', prompt: 'Bảo vệ quan điểm "màn hình dao động kí hiện càng nhiều chu kì thì tần số âm càng lớn". Nêu 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 lần đo số ô ngang cho 5 chu kì của âm thoa 440 Hz (thang 0,5 ms/ô): 22,6; 22,8; 22,4; 23,2; 22,7 ô.', focus: 'f_tb = 439,8 ± 4,1 Hz (chứa 440 Hz); đo 5 chu kì giảm sai số tương đối đọc vạch xuống còn 1/5 so với đo 1 chu kì.', prompt: 'Từ 5 lần đo 5 chu kì (22,6; 22,8; 22,4; 23,2; 22,7 ô; 0,5 ms/ô), tính f_tb, sai số và phân tích lần đo lệch nhất. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phân tích nhiều góc nhìn giải thích vì sao f_tb đo được (443 Hz) hơi lệch so với 440 Hz ghi trên âm thoa.', focus: 'So sánh sai số ngẫu nhiên đọc vạch, sai số hệ thống thang SEC/DIV và nhiễu môi trường; đề xuất phép đo đối chứng.', prompt: 'Đưa 3 cách giải thích khác nhau cho việc tần số đo được (443 Hz) hơi lệch 440 Hz trên âm thoa, nêu cách kiểm chứng để tôi chọn.' }
+            ]
+          },
+          {
+            code: 'Bài 11', title: 'Sóng điện từ',
+            keywords: ['c = 3·10⁸ m/s', 'Truyền trong chân không', 'Thang sóng điện từ'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Ánh sáng Mặt Trời truyền qua vũ trụ tới Trái Đất; đài FM phát 100 MHz. Dự đoán môi trường truyền và bước sóng FM.', focus: 'Sóng điện từ là điện từ trường lan truyền không cần môi trường vật chất (c = 3·10⁸ m/s); FM 100 MHz có λ = 3 m (sóng vô tuyến VHF).', prompt: 'Giải thích bản chất sóng điện từ, tốc độ trong chân không và vị trí sóng FM 100 MHz trên thang sóng điện từ. Đặt 2 câu hỏi cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Sóng điện từ cần môi trường vật chất như sóng âm, và sóng Wi-Fi 2,4 GHz truyền trong chân không nhanh hơn FM 100 MHz".', focus: 'Ánh sáng Mặt Trời đi hết ~500 s qua chân không bác bỏ ý cần môi trường; mọi sóng điện từ trong chân không cùng tốc độ c.', prompt: 'Viết nhận định có ngộ nhận đồng nhất sóng điện từ với sóng âm và cho rằng tần số lớn hơn thì truyền nhanh hơn trong chân không.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'AI tính bước sóng FM 100 MHz ra 3·10⁶ m và nói sóng vệ tinh 2 GHz phải nhờ bụi vũ trụ dẫn truyền qua chân không.', focus: 'Quên đổi 100 MHz = 10⁸ Hz (đúng là λ = 3 m, không thể là 3 000 km); sóng điện từ tự lan truyền không cần bụi vũ trụ.', prompt: 'Tính bước sóng FM 100 MHz và tín hiệu vệ tinh 2 GHz, cố ý cài lỗi đơn vị tần số và môi trường truyền trong chân không. Không chỉ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "mọi sóng trong tự nhiên đều cần môi trường vật chất để truyền đi".', focus: 'Khái quát hóa quá mức từ sóng cơ sang mọi loại sóng; sóng điện từ là sự lan truyền điện từ trường nên truyền được trong chân không.', prompt: 'Bảo vệ quan điểm "mọi sóng đều cần môi trường vật chất để truyền". Đưa 3 luận điểm và chờ tôi phản bác.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng quy đổi λ = c/f của 5 bức xạ (FM 100 MHz, Wi-Fi 2,4 GHz, lò vi sóng, ánh sáng đỏ, tia X) có 1 giá trị sai bậc độ lớn.', focus: 'Phát hiện dòng Wi-Fi 2,4 GHz phải có λ = 0,125 m (vi ba), không thể là 125 m; đối chiếu thang sóng điện từ.', prompt: 'Kiểm tra bảng quy đổi tần số – bước sóng của 5 bức xạ sau, chỉ ra giá trị sai vùng thang sóng và nguyên nhân. Không sửa bảng gốc.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng nhận định "Wi-Fi, tia hồng ngoại và tia X đều là sóng điện từ nên nguy hiểm cho cơ thể như nhau".', focus: 'Tần số càng cao (bước sóng càng ngắn) năng lượng càng lớn nên tính chất và tác dụng sinh học hoàn toàn khác nhau.', prompt: 'Phân tích nhận định "Sóng vô tuyến, ánh sáng nhìn thấy và tia X đều là sóng điện từ nên tác động sinh học như nhau". Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 12', title: 'Giao thoa sóng',
+            keywords: ['Hai nguồn kết hợp', 'Vân sáng – vân tối', 'Y-âng λ = ia/D'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Quan sát hai loa phát cùng âm thanh và thí nghiệm Y-âng. Dự đoán điều kiện để có điểm nghe to/nhỏ cố định.', focus: 'Cần hai nguồn kết hợp (cùng phương, cùng tần số, độ lệch pha không đổi); đồng pha tăng cường, ngược pha triệt tiêu; Y-âng λ = ia/D.', prompt: 'Giải thích hiện tượng giao thoa sóng nước, sóng âm và giao thoa ánh sáng Y-âng (λ = ia/D), nêu rõ điều kiện nguồn kết hợp. Đặt 2 câu hỏi cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Hai sóng bất kì gặp nhau đều tạo vân giao thoa ổn định; sau khi gặp nhau sóng bị mất đi; tại cực tiểu năng lượng tiêu biến".', focus: 'Chỉ nguồn kết hợp mới tạo vân ổn định; sóng truyền qua nhau giữ nguyên dạng; năng lượng phân bố lại sang cực đại, tổng bảo toàn.', prompt: 'Viết nhận định sai về điều kiện giao thoa và số phận năng lượng tại điểm cực tiểu để học sinh Vật lí 11 phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Thí nghiệm Y-âng a = 0,2 mm, D = 1,2 m, i = 0,36 mm. AI tính λ = 0,6 μm nhưng nói tăng a gấp đôi thì i tăng gấp đôi.', focus: 'Từ i = λD/a, khoảng vân i tỉ lệ nghịch với a nên tăng a gấp đôi thì i giảm một nửa còn 0,18 mm.', prompt: 'Giải bài giao thoa Y-âng (a = 0,2 mm, D = 1,2 m, i = 0,36 mm), cố ý nhận xét sai khi tăng a gấp đôi. Chờ tôi bắt lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "tại các điểm cực tiểu giao thoa và vân tối, năng lượng hai sóng triệt tiêu và biến mất hoàn toàn".', focus: 'Định luật bảo toàn năng lượng: cực đại có biên độ gấp đôi nên năng lượng gấp 4 lần mỗi nguồn riêng lẻ ⇒ năng lượng tập trung về cực đại.', prompt: 'Bảo vệ quan điểm "tại điểm cực tiểu giao thoa, năng lượng sóng bị tiêu biến hoàn toàn". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Đo bề rộng L của 11 vân sáng liên tiếp trong thí nghiệm Y-âng (a = 0,15 mm, D = 1,20 m) qua 5 lần: 47,2; 47,8; 46,9; 48,4; 47,5 mm.', focus: '11 vân sáng liên tiếp có 10 khoảng vân (i = L/10 = 4,76 mm) ⇒ λ_tb = 0,595 μm (ánh sáng nhìn thấy); không chia 11.', prompt: 'Từ 5 lần đo bề rộng 11 vân sáng liên tiếp (a = 0,15 mm, D = 1,20 m), tính i, λ trung bình và phân tích sai số. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng mệnh đề "chỉ cần hai nguồn cùng tần số gặp nhau luôn tạo hệ vân giao thoa ổn định".', focus: 'Thiếu điều kiện độ lệch pha không đổi theo thời gian (hai bóng đèn thường cùng màu không tạo vân giao thoa).', prompt: 'Phân tích nhận định "Chỉ cần hai nguồn cùng tần số là luôn tạo giao thoa ổn định" theo điều kiện áp dụng và phản ví dụ. Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 13', title: 'Sóng dừng',
+            keywords: ['Nút và bụng', 'L = n·λ/2', 'L = (2n+1)·λ/4'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Quan sát dây đàn hồi hai đầu cố định và ống sáo trúc. Dự đoán vì sao chỉ một số tần số nhất định mới tạo sóng dừng.', focus: 'Giao thoa sóng tới và phản xạ ngược chiều; 2 nút liên tiếp cách nhau λ/2; 2 đầu cố định L = n(λ/2), 1 đầu tự do L = (2n+1)(λ/4).', prompt: 'Giải thích cơ chế hình thành sóng dừng, nút, bụng và điều kiện chiều dài dây/cột khí. Đặt 2 câu hỏi để tôi tự kiểm tra.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Sóng dừng làm mọi điểm trên dây đứng yên, khoảng cách 2 nút liên tiếp là 1λ, và sóng dừng xảy ra ở mọi tần số".', focus: 'Chỉ nút đứng yên, bụng dao động cực đại; 2 nút liên tiếp cách nhau λ/2; chỉ xảy ra ở tần số thỏa điều kiện chiều dài L.', prompt: 'Viết nhận định sai về nút/bụng sóng dừng, khoảng cách hai nút liên tiếp và tần số tạo sóng dừng để học sinh phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Dây L = 1,2 m hai đầu cố định có 3 bụng sóng, f = 25 Hz. AI viết L = 3λ ⇒ λ = 0,4 m và nói có 3 nút sóng.', focus: 'L = 3(λ/2) ⇒ λ = 0,8 m, v = 20 m/s; hai đầu cố định là 2 nút nên 3 bụng ứng với 4 nút sóng.', prompt: 'Giải bài sóng dừng dây L = 1,2 m hai đầu cố định có 3 bụng sóng, f = 25 Hz, cố ý nhầm độ dài 1 bó sóng là λ và đếm sai số nút. Không chỉ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "sóng dừng vẫn truyền năng lượng liên tục dọc theo sợi dây qua các nút sóng như sóng chạy".', focus: 'Nút luôn đứng yên nên không có năng lượng truyền qua nút; năng lượng chỉ chuyển hóa qua lại trong từng bó sóng.', prompt: 'Bảo vệ quan điểm "sóng dừng vẫn truyền năng lượng dọc theo dây qua các nút như sóng chạy". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Đo tần số tạo 1, 2, 3, 4 bụng trên dây L = 1,20 m (10,1; 19,8; 30,2; 40,3 Hz) và khoảng cách 3 nút liên tiếp (0,59–0,64 m).', focus: 'f_n ≈ n·f₁; 3 nút liên tiếp cách nhau 2·(λ/2) = 1λ ≈ 0,61 m (không nhầm thành 2λ).', prompt: 'Kiểm tra điều kiện L = nλ/2 từ bảng đo sóng dừng L = 1,20 m, tính v_tb và phân tích sai số xác định vị trí nút. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'So sánh cơ chế đổi cao độ âm thanh ở đàn ghita (nhạc cụ dây) và sáo trúc (nhạc cụ khí).', focus: 'Dây đàn giữ 2 đầu cố định (L = nλ/2), ống sáo một đầu kín – một đầu hở (L = (2n+1)λ/4); giảm L làm tăng tần số f.', prompt: 'So sánh cơ chế đổi độ cao âm thanh khi bấm phím đàn ghita và khi bịt/mở lỗ sáo trúc, nêu điều kiện áp dụng từng công thức để tôi chọn.' }
+            ]
+          },
+          {
+            code: 'Bài 14', title: 'Bài tập về sóng',
+            keywords: ['Đọc đồ thị (u – x)', 'Truyền qua 2 môi trường', 'Dịch màn Y-âng'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Đồ thị (u – x) sóng truyền từ trái sang phải (v = 1 m/s), bước sóng 10 cm, điểm R đang đi lên. Dự đoán chiều chuyển động điểm cách R 10 cm và 15 cm.', focus: 'f = v/λ = 10 Hz; điểm cách 10 cm = 1λ đồng pha với R (đi lên), điểm cách 15 cm = 1,5λ ngược pha với R (đi xuống).', prompt: 'Hướng dẫn đọc λ, f và xét chiều chuyển động các điểm cách nhau 1λ, 1,5λ từ đồ thị (u – x). Đặt 2 câu hỏi cho tôi tự kiểm tra.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'Khoảng cách đỉnh – đáy liền kề là 20 cm, f = 5 Hz. AI tính λ = 20 cm, v = 1 m/s và nói tăng f lên 10 Hz thì v tăng thành 2 m/s.', focus: 'Khoảng cách đỉnh – đáy là λ/2 ⇒ λ = 40 cm, v = 2 m/s; tăng f lên 10 Hz thì v không đổi (2 m/s), λ giảm còn 20 cm.', prompt: 'Giải bài đọc đồ thị (u – x) có khoảng cách đỉnh – đáy là 20 cm, cố ý lấy nhầm λ/2 làm λ và sai quan hệ v, f để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Giao thoa Y-âng a = 0,6 mm, i₁ = 1 mm; dịch màn lại gần 25 cm thì i₂ = 0,8 mm. AI viết D₂ = D₁ + 0,25 nên tính ra D₁ = −1,25 m.', focus: 'Màn dịch lại gần nên D giảm (D₂ = D₁ − 0,25 m), khớp với i giảm ⇒ D₁ = +1,25 m và λ = 0,48 μm.', prompt: 'Giải bài Y-âng khi dịch màn lại gần 25 cm (i giảm từ 1 mm xuống 0,8 mm), cố ý sai dấu độ dời màn D₂ để tôi phát hiện mâu thuẫn.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: Âm 440 Hz truyền từ không khí (340 m/s) vào nước (1500 m/s). AI dùng v = λf nói v tăng nên tần số f tăng.', focus: 'Khi qua mặt phân cách hai môi trường, tần số f do nguồn quyết định nên không đổi (440 Hz); v tăng làm bước sóng λ = v/f tăng theo.', prompt: 'Bảo vệ quan điểm "âm truyền từ không khí vào nước thì v tăng làm f tăng còn λ không đổi". Đưa 3 luận điểm và chờ tôi phản bác.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 lần đọc (T, λ) từ đồ thị mô phỏng (v cài đặt 120 cm/s) để tính f = 1/T và v = λ/T.', focus: 'v_tb ≈ 119,7 cm/s sát 120 cm/s; đọc qua nhiều chu kì/bước sóng rồi chia giúp giảm sai số đọc đồ thị.', prompt: 'Kiểm tra bảng 5 lần đọc (T, λ) từ đồ thị mô phỏng (v cài đặt 120 cm/s), tính v_tb và chỉ ra cách đọc chính xác hơn. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'So sánh 3 cách đo tốc độ truyền sóng trên dây (chụp ảnh đo λ, tạo sóng dừng, đo thời gian xung s/t).', focus: 'Đánh giá giả định và nguồn sai số của mỗi phương pháp để chọn phương án sóng dừng đo qua nhiều nút có độ chính xác cao nhất.', prompt: 'So sánh 3 phương pháp xác định tốc độ truyền sóng trên dây, chỉ rõ giả định và nguồn sai số của mỗi cách để tôi lựa chọn.' }
+            ]
+          },
+          {
+            code: 'Bài 15', title: 'Thực hành: Đo tốc độ truyền âm',
+            keywords: ['Ống cộng hưởng', 'd = l₂ − l₁ = λ/2', 'v = 2df'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Ống trụ có pít-tông và loa f = 440 Hz nghe âm to nhất ở l₁ = 18,5 cm và l₂ = 57,6 cm. Dự đoán λ và v trong không khí.', focus: 'd = l₂ − l₁ = λ/2 = 39,1 cm ⇒ λ = 78,2 cm; v = 2df ≈ 344 m/s (khớp tốc độ âm trong không khí ~340 m/s).', prompt: 'Đề xuất cách đo tốc độ âm bằng ống trụ có pít-tông và loa 440 Hz; đặt 2 câu hỏi để tôi tự kiểm chứng công thức v = 2f(l₂ − l₁).' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Lần đầu nghe to nhất có l₁ = λ/2 nên λ = 2l₁, và tăng tần số loa gấp đôi thì tốc độ âm đo được tăng gấp đôi".', focus: 'Lần 1 ứng với khoảng λ/4 (cho ra ~163 m/s nếu dùng 2l₁, sai một nửa); tốc độ âm không phụ thuộc tần số nguồn.', prompt: 'Viết nhận định sai cho rằng l₁ = λ/2 và tăng tần số loa làm tăng tốc độ truyền âm để học sinh dùng số liệu đo phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Loa f = 440 Hz, l₁ = 18,0 cm, l₂ = 57,0 cm. AI tính λ = l₂ − l₁ = 39 cm ⇒ v = 171,6 m/s và chấp nhận luôn.', focus: '171,6 m/s chỉ bằng một nửa giá trị thực tế (~340 m/s); thiếu hệ số 2 vì l₂ − l₁ = λ/2 ⇒ λ = 78 cm, v = 343,2 m/s.', prompt: 'Xử lí số liệu f = 440 Hz, l₁ = 18 cm, l₂ = 57 cm, cố ý quên hệ số 2 khi tính λ từ l₂ − l₁. Chờ tôi dùng giá trị thực tế phản bác.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "chỉ cần đo l₁ rồi tính λ = 4l₁ là đủ chính xác, đo thêm l₂ chỉ tốn công".', focus: 'Bụng sóng nằm hơi lệch ngoài miệng ống một đoạn e ≈ 1 cm; dùng hiệu l₂ − l₁ triệt tiêu sai số hệ thống này (giảm sai lệch từ ~6% xuống < 0,5%).', prompt: 'Bảo vệ quan điểm "chỉ cần đo l₁ rồi tính λ = 4l₁, không cần đo l₂". Đưa 3 luận điểm và chờ tôi dùng số liệu thực nghiệm bác bỏ.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 lần đo (l₁, l₂) ở 20°C với âm thoa 440 Hz: (18,3; 57,0), (18,6; 57,9), (18,4; 57,3), (18,8; 57,4), (18,5; 57,6) cm.', focus: 'v_tb = 342,5 ± 2,0 m/s (khớp ~343 m/s ở 20°C); phân tích sai số khi xác định cực đại âm bằng tai.', prompt: 'Từ 5 cặp (l₁; l₂) với f = 440 Hz, tính v_tb, sai số tuyệt đối và phân tích vì sao dùng l₂ − l₁ tốt hơn 4l₁. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng nhận định "tốc độ truyền âm trong không khí luôn là 340 m/s và âm truyền trong khí nhanh hơn nước, thép".', focus: 'Tốc độ âm phụ thuộc môi trường và nhiệt độ: không khí ~340 m/s, nước 1500 m/s, gỗ 3400 m/s, thép 6100 m/s.', prompt: 'Phân tích nhận định "Tốc độ âm trong không khí luôn là 340 m/s và lớn hơn trong nước, thép" theo bằng chứng thực nghiệm. Không kết luận thay tôi.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'c3',
+        name: 'Chương III: Điện trường',
+        range: 'Bài 16 – Bài 21 (6 bài · 36 ví dụ)',
+        desc: 'Định luật Coulomb, cường độ điện trường, điện trường đều, thế năng điện, điện thế và tụ điện.',
+        lessons: [
+          {
+            code: 'Bài 16', title: 'Lực tương tác giữa hai điện tích',
+            keywords: ['F = k|q₁q₂|/r²', 'Điện tích điểm', 'Hút – đẩy tĩnh điện'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Hai điện tích điểm trong không khí tương tác lực F. Dự đoán F thay đổi thế nào khi tăng r lên 2 lần và tăng mỗi điện tích lên 3 lần.', focus: 'Tích |q₁q₂| tăng 9 lần, r² tăng 4 lần ⇒ lực tương tác tăng 9/4 = 2,25 lần.', prompt: 'Phân tích sự thay đổi lực Coulomb trong chân không khi tăng r lên 2 lần và mỗi điện tích lên 3 lần. Đặt 2 câu hỏi kiểm chứng điều kiện điện tích điểm.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Tăng khoảng cách giữa hai điện tích lên 3 lần thì lực giảm 3 lần, và công thức Coulomb tính chính xác lực giữa hai thanh nhựa cọ xát đặt sát nhau".', focus: 'F tỉ lệ nghịch với r² (tăng r 3 lần thì F giảm 9 lần); hai thanh nhựa dài đặt gần nhau không phải điện tích điểm.', prompt: 'Viết nhận định chứa lỗi tỉ lệ bậc nhất với r và áp dụng công thức Coulomb cho hai thanh nhựa cọ xát đặt gần nhau để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Cho q₁ = +2 μC, q₂ = −4 μC cách nhau 10 cm trong không khí. AI bỏ trị tuyệt đối tính ra F = −7,2 N và kết luận "dấu âm nên đẩy nhau".', focus: 'Độ lớn lực dùng trị tuyệt đối |q₁q₂| nên F = +7,2 N > 0; hai điện tích trái dấu thì hút nhau.', prompt: 'Tính lực tương tác giữa q₁ = +2 μC và q₂ = −4 μC cách nhau 10 cm, cố ý bỏ trị tuyệt đối và kết luận nhầm lực đẩy/hút. Chờ tôi tìm lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "hai quả cầu kim loại lớn nhiễm điện đặt sát gần nhau luôn coi là hai điện tích điểm theo khoảng cách hai tâm".', focus: 'Khi đặt quá gần, điện tích trên quả cầu phân bố lại không đều nên vi phạm định nghĩa điện tích điểm (kích thước rất nhỏ so với khoảng cách).', prompt: 'Bảo vệ quan điểm "hai quả cầu kim loại lớn đặt sát nhau vẫn luôn coi là điện tích điểm theo khoảng cách tâm". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 4 lần đo lực F theo khoảng cách r (0,10; 0,15; 0,20; 0,25 m) để kiểm nghiệm tích F·r².', focus: '(F·r²)_tb = 3,60·10⁻³ N·m² không đổi ⇒ nghiệm đúng quy luật tỉ lệ nghịch bình phương; giải thích sai số do rò rỉ điện tích ra không khí ẩm.', prompt: 'Kiểm tra tích F·r² từ bảng đo định luật Coulomb, đánh giá quy luật tỉ lệ nghịch r² và nguyên nhân sai số. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng nguyên lí sơn tĩnh điện và máy lọc bụi tĩnh điện.', focus: 'Hạt sơn / bụi mịn và bề mặt thu gom được tích điện trái dấu để hút dính chặt vào nhau.', prompt: 'Phân tích nguyên lí sơn tĩnh điện và máy lọc bụi tĩnh điện theo cơ sở khoa học và điều kiện áp dụng, đặt câu hỏi để tôi tự giải thích.' }
+            ]
+          },
+          {
+            code: 'Bài 17', title: 'Khái niệm điện trường',
+            keywords: ['E = F/q', 'E = k|Q|/r²', 'Đường sức điện'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Điện tích Q = +5·10⁻⁸ C trong chân không. Tại M cách Q 30 cm, thay điện tích thử q₁ bằng q₂ = 2q₁. Dự đoán F và E thay đổi thế nào.', focus: 'F tăng gấp đôi, nhưng E = F/q = k|Q|/r² = 5000 V/m không đổi vì E chỉ đặc trưng cho điện trường của Q.', prompt: 'Phân tích lực F và cường độ E tại M khi tăng điện tích thử q gấp đôi. Đặt 2 câu hỏi giúp tôi phân biệt đặc trưng của trường với lực tác dụng.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Từ E = F/q, cường độ điện trường tỉ lệ nghịch với q; tăng q gấp đôi thì E giảm nửa, bỏ q đi thì hết điện trường".', focus: 'Ngụy biện toán học máy móc: q tăng 2 thì F tăng 2 nên E không đổi; điện trường tồn tại khách quan quanh điện tích nguồn Q.', prompt: 'Viết nhận định sai suy luận từ E = F/q rằng E tỉ lệ nghịch với q và biến mất khi lấy q ra để học sinh phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Cho Q = −4·10⁻⁸ C cách M 20 cm. AI tính E = 9·10⁹·4·10⁻⁸ / 0,2 = 1800 V/m và kết luận vectơ E hướng ra xa Q.', focus: 'Thiếu bình phương r² (đúng là 9000 V/m); vì nguồn Q < 0 nên đường sức và vectơ E hướng vào điện tích Q.', prompt: 'Tính độ lớn và xác định chiều E do Q = −4·10⁻⁸ C gây ra cách 20 cm, cố ý quên bình phương r và sai chiều E. Chờ tôi tìm lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "hai điện tích đặt gần nhau tạo hai hệ đường sức nên các đường sức điện sẽ cắt nhau trong vùng chồng chất".', focus: 'Tại mỗi điểm chỉ có duy nhất một vectơ cường độ điện trường tổng hợp E = E₁ + E₂ nên các đường sức điện không bao giờ cắt nhau.', prompt: 'Bảo vệ quan điểm "đường sức của hai điện tích đặt gần nhau có thể cắt nhau". Đưa 3 luận điểm và chờ tôi phản bác.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 4 lần đo lực điện F lên điện tích thử q = 2·10⁻⁶ C tại r = 0,10; 0,20; 0,30; 0,40 m quanh quả cầu tích điện đều.', focus: 'Kiểm chứng E·r² ≈ 900 N·m²/C; giải thích điểm xa M₄ lệch nhẹ (880) do lực đo nhỏ nên sai số tương đối của cảm biến lớn hơn.', prompt: 'Kiểm tra E = F/q và E·r² từ bảng đo lực điện quanh quả cầu tích điện đều, giải thích vì sao điểm xa nhất lệch nhiều hơn. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Đối thoại phản biện về mối quan hệ giữa đường sức điện và quỹ đạo chuyển động của hạt mang điện.', focus: 'Đường sức điện chỉ trùng quỹ đạo khi đường sức thẳng và hạt có vận tốc đầu bằng 0 hoặc dọc đường sức.', prompt: 'Đóng vai người đối lập bảo vệ ý kiến "quỹ đạo hạt mang điện tự do luôn trùng với đường sức điện". Đặt câu hỏi khó buộc tôi đưa phản ví dụ.' }
+            ]
+          },
+          {
+            code: 'Bài 18', title: 'Điện trường đều',
+            keywords: ['E = U/d', 'Quỹ đạo parabol', 'Ống phóng tia điện tử'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Hai bản phẳng song song nằm ngang cách nhau d = 2 cm, U = 100 V (bản trên dương). Dự đoán E và quỹ đạo electron bay ngang vào giữa hai bản.', focus: 'E = U/d = 5000 V/m hướng xuống; electron (q < 0) chịu lực hướng lên không đổi ⇒ chuyển động theo cung parabol lệch về bản dương.', prompt: 'Hướng dẫn tính E và phân tích quỹ đạo electron bay vuông góc đường sức điện trường đều. Đặt 2 câu hỏi để tôi kiểm tra hướng lệch.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Vì điện trường đều có lực không đổi nên hạt bay vuông góc vào sẽ đi thẳng đều, và E = U/d dùng cho mọi điện tích điểm".', focus: 'Lực không đổi vuông góc v₀ gây gia tốc không đổi nên quỹ đạo là parabol (giống ném ngang); E = U/d chỉ dùng cho điện trường đều.', prompt: 'Viết nhận định sai cho rằng hạt bay vuông góc vào điện trường đều đi thẳng đều và áp dụng E = U/d cho điện tích điểm để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Hai bản phẳng cách nhau d = 4 cm nối nguồn U = 200 V. AI tính E = 200/4 = 50 V/m và nói tăng d lên 8 cm (giữ U) thì E tăng lên 100 V/m.', focus: 'Đổi d = 0,04 m ⇒ E = 5000 V/m; khi giữ nguyên U và tăng d gấp đôi thì E = U/d giảm một nửa còn 2500 V/m.', prompt: 'Giải bài điện trường đều d = 4 cm, U = 200 V và xét khi tăng d lên 8 cm (giữ U), cố ý sai đơn vị và tỉ lệ nghịch. Không tiết lộ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: Electron và proton (cùng |q|, m_p ≈ 1836 m_e) bay ngang cùng vận tốc v₀ vào điện trường đều. AI nói độ lệch quỹ đạo bằng nhau vì cùng lực điện.', focus: 'Từ y = −½[qU/(md)]·(x/v₀)², cùng lực F nhưng electron nhẹ hơn ~1836 lần nên gia tốc lớn hơn và bị lệch mạnh hơn hẳn so với proton.', prompt: 'Bảo vệ quan điểm "electron và proton bay ngang cùng v₀ vào điện trường đều bị lệch như nhau vì cùng |q|". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 4 lần đo cường độ E bằng đầu dò khi U = 50, 100, 150, 200 V với khoảng cách cố định d = 0,050 m.', focus: '(U/E)_tb = 0,0501 m ≈ d = 0,050 m; phân tích sai số do hiệu ứng mép bản tụ và vị trí đặt đầu dò ở vùng giữa.', prompt: 'Kiểm tra tỉ số U/E từ bảng đo điện trường đều (d = 0,050 m), đánh giá tính tuyến tính và nguồn sai số mép bản tụ. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phân tích 2 cách tiếp cận chuyển động chùm ion âm OH⁻ trong điện trường đều Trái Đất (114 V/m): tọa độ Ox/Oy vs định lí động năng.', focus: 'Dùng phân tích tọa độ để tìm quỹ đạo parabol và thời gian bay; dùng năng lượng khi chỉ cần tìm tốc độ.', prompt: 'Đưa 2 cách tiếp cận phân tích chuyển động ion âm OH⁻ bay ngang trong điện trường đều Trái Đất (114 V/m), nêu ưu và nhược điểm để tôi chọn.' }
+            ]
+          },
+          {
+            code: 'Bài 19', title: 'Thế năng điện',
+            keywords: ['A_MN = qEd', 'Không phụ thuộc đường đi', 'A_MN = W_M − W_N'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Điện tích q = −3·10⁻⁶ C đi cùng chiều đường sức E = 2000 V/m đoạn d = 15 cm (hoặc theo đường gấp khúc dài 40 cm). Dự đoán A_MN và ΔW_t.', focus: 'A_MN = qEd = −9·10⁻⁴ J (công âm), ΔW_t = −A_MN = +9·10⁻⁴ J (thế năng tăng); công lực điện không phụ thuộc hình dạng đường đi.', prompt: 'Cho q = −3·10⁻⁶ C đi cùng chiều đường sức E = 2000 V/m đoạn 15 cm. Tính A_MN, ΔW_t và giải thích tính không phụ thuộc đường đi. Đặt 2 câu hỏi cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Đi theo đường cong dài gấp đôi đoạn thẳng MN thì công lực điện tăng gấp đôi; điện tích âm đi cùng chiều đường sức luôn sinh công dương".', focus: 'Công lực điện chỉ phụ thuộc hình chiếu d; với q < 0 và d > 0 thì A_MN < 0 (lực điện cản trở chuyển động) làm thế năng tăng.', prompt: 'Viết nhận định sai cho rằng công lực điện tỉ lệ chiều dài đường đi và nhầm dấu công của điện tích âm để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Electron dịch chuyển ngược chiều đường sức 5 cm trong E = 4000 V/m. AI tính đúng công dương +3,2·10⁻²⁰ J nhưng kết luận thế năng cũng tăng thêm 3,2·10⁻²⁰ J.', focus: 'Mâu thuẫn bảo toàn năng lượng: khi lực điện sinh công dương (+3,2·10⁻²⁰ J), thế năng điện phải giảm đi 3,2·10⁻²⁰ J để chuyển thành động năng.', prompt: 'Tính công lực điện và độ biến thiên thế năng khi electron đi ngược chiều đường sức 5 cm (E = 4000 V/m), cố ý sai dấu ΔW_t. Chờ tôi phát hiện.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "thế năng điện của một điện tích trong điện trường luôn là số dương vì năng lượng không thể âm".', focus: 'Khi chọn mốc ở vô cực (W_M = V_M·q), điện tích âm đặt gần nguồn dương có thế năng âm; thế năng phụ thuộc mốc chọn và dấu của q.', prompt: 'Bảo vệ quan điểm "năng lượng luôn không âm nên thế năng điện luôn ≥ 0". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng đo công A_MN và ΔW_t của q = +10⁻⁶ C trên 3 quỹ đạo khác nhau (dài 0,10; 0,18; 0,25 m) có cùng hình chiếu d = 0,10 m.', focus: 'Công A_MN ≈ 1,00·10⁻⁴ J không đổi trên cả 3 quỹ đạo, chứng minh tính chất thế của trường tĩnh điện.', prompt: 'So sánh công A_MN trên 3 quỹ đạo có chiều dài khác nhau nhưng cùng hình chiếu d = 0,10 m trong bảng số liệu sau và rút ra kết luận. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phát hiện lỗi dùng chiều dài đường gấp khúc 20 cm thay cho hình chiếu 12 cm lên đường sức.', focus: 'Trong công thức A_MN = qEd, d là độ dài đại số hình chiếu lên phương đường sức (0,12 m), không phải chiều dài quãng đường đi.', prompt: 'Giải bài tính công lực điện khi q = +4 μC đi theo đường gấp khúc dài 20 cm có hình chiếu lên đường sức 12 cm (E = 1500 V/m), cố ý dùng nhầm 20 cm. Chờ tôi sửa.' }
+            ]
+          },
+          {
+            code: 'Bài 20', title: 'Điện thế',
+            keywords: ['V = A/q', 'U_MN = V_M − V_N', 'E = (V_M − V_N)/MN'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'E = 500 V/m hướng từ M đến N cách nhau 10 cm, V_N = 20 V. Dự đoán U_MN, V_M và sự thay đổi của V_M khi tăng điện tích thử gấp đôi.', focus: 'U_MN = +50 V, V_M = 70 V; V_M = W_M/q đặc trưng cho điện trường tại M nên không phụ thuộc điện tích thử q.', prompt: 'Cho M, N dọc đường sức E = 500 V/m (M → N) cách 10 cm, V_N = 20 V. Hướng dẫn tính U_MN, V_M và giải thích V_M độc lập với q. Đặt 2 câu hỏi cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Từ V_M = W_M/q, tăng điện tích thử q gấp đôi thì điện thế tại M giảm nửa, và hiệu điện thế giữa hai điểm bất kì luôn dương".', focus: 'Khi q tăng 2 thì W_M tăng 2 nên V_M giữ nguyên; hiệu điện thế U_MN = V_M − V_N là giá trị đại số có thể dương, âm hoặc bằng 0.', prompt: 'Viết nhận định sai suy luận từ V_M = W_M/q rằng điện thế tỉ lệ nghịch với q và hiệu điện thế luôn dương để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Đường sức E = 800 V/m hướng từ N đến M cách 25 cm, V_M = 50 V. AI tính U_MN = +200 V suy ra V_N = −150 V.', focus: 'Đi từ M đến N ngược chiều đường sức nên MN = −0,25 m ⇒ U_MN = −200 V và V_N = +250 V > V_M.', prompt: 'Tính U_MN, V_N biết đường sức E = 800 V/m hướng từ N đến M, MN = 25 cm, V_M = 50 V, cố ý sai dấu khi đi ngược đường sức. Chờ tôi sửa.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "mọi hạt mang điện thả nhẹ trong điện trường đều luôn chuyển động từ nơi điện thế cao sang nơi điện thế thấp".', focus: 'Đối chiếu tế bào quang điện: electron (q < 0) chịu lực ngược chiều E nên tự dịch chuyển từ catôt (điện thế thấp) sang anôt (điện thế cao).', prompt: 'Bảo vệ quan điểm "mọi hạt mang điện thả nhẹ đều đi từ điện thế cao sang thấp". Đưa 3 luận điểm và chờ tôi đưa phản chứng.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 4 lần đo hiệu điện thế U_MN theo khoảng cách Δd (0,040 đến 0,160 m) dọc đường sức điện trường đều.', focus: 'E_tb = 400,1 V/m, sai lệch < 1,3%; xác định E từ hệ số góc đồ thị U_MN(Δd).', prompt: 'Kiểm tra cột E = U_MN/Δd từ bảng đo điện trường đều, tính E_tb và gợi ý cách tìm E bằng đồ thị. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng giới hạn áp dụng của công thức U = E·d và chiều biến thiên điện thế.', focus: 'U = E·d chỉ dùng cho điện trường đều; điện thế chỉ giảm dọc đường đi với điện tích dương và lại tăng với điện tích âm.', prompt: 'Phân tích nhận định "U = E·d dùng cho mọi điện trường và hạt mang điện tự do luôn đi về nơi điện thế thấp hơn". Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 21', title: 'Tụ điện',
+            keywords: ['C = Q/U', 'Ghép nối tiếp / song song', 'W = ½CU²'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Tụ ghi 20 μF – 200 V tích điện ở U = 50 V. Dự đoán Q, W và sự thay đổi của C, Q, W khi giảm U xuống 25 V.', focus: 'C = 20 μF không đổi; U giảm 2 lần thì Q = CU giảm 2 lần (0,5 mC) và năng lượng W = ½CU² giảm 4 lần (0,00625 J).', prompt: 'Cho tụ 20 μF – 200 V tích điện ở 50 V. Hướng dẫn tính Q, W và xét sự thay đổi C, Q, W khi giảm U còn 25 V. Đặt 2 câu hỏi kiểm chứng cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'AI nhận định: "Từ C = Q/U, tăng U gấp đôi thì điện dung C giảm nửa; tụ điện có thể thay thế hoàn toàn pin để cấp dòng một chiều lâu dài".', focus: 'C là hằng số đặc trưng của tụ (U tăng 2 thì Q tăng 2); tụ điện nạp/phóng nhanh, không duy trì suất điện động ổn định như pin.', prompt: 'Viết nhận định sai cho rằng C tỉ lệ nghịch với U và tụ điện thay thế được pin cấp dòng liên tục để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Hai tụ C₁ = 2 μF và C₂ = 3 μF nối nguồn U = 100 V. AI tính C_nt = 5 μF, Q = 500 C và C_ss = 1,2 μF.', focus: 'AI đảo ngược công thức ghép tụ với ghép điện trở và quên đổi μF sang F: đúng là C_nt = 1,2 μF (Q = 1,2·10⁻⁴ C) và C_ss = 5 μF.', prompt: 'Tính điện dung tương đương và điện tích của C₁ = 2 μF, C₂ = 3 μF nối nguồn 100 V khi ghép nối tiếp và song song, cố ý đảo công thức ghép tụ. Chờ tôi sửa.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "ghép nối tiếp nhiều tụ điện giống ghép nối tiếp điện trở nên làm tăng điện dung tương đương của bộ tụ".', focus: 'Trong ghép nối tiếp, U chia nhỏ còn Q bằng nhau ⇒ 1/C_nt = 1/C₁ + 1/C₂ + ... làm giảm điện dung (nhưng tăng hiệu điện thế giới hạn); ghép song song mới tăng C.', prompt: 'Bảo vệ quan điểm "ghép nối tiếp nhiều tụ điện làm tăng điện dung tương đương". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 4 lần đo điện tích Q (20,2; 39,8; 60,3; 79,6 μC) khi U = 2,0; 4,0; 6,0; 8,0 V.', focus: 'C_tb = 10,01 μF không đổi khi U tăng 4 lần, trong khi năng lượng W = ½QU tăng 16 lần (kiểm chứng W ∝ U²).', prompt: 'Kiểm tra C = Q/U và W = ½QU từ bảng đo tụ điện sau, chứng minh C không đổi còn W tỉ lệ U². Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng ý nghĩa thông số kĩ thuật 2 μF – 200 V ghi trên vỏ tụ điện.', focus: '200 V là hiệu điện thế tối đa cho phép để điện môi không bị đánh thủng; đặt 100 V thì C vẫn là 2 μF và năng lượng giảm 4 lần.', prompt: 'Phân tích nhận định "Tụ ghi 2 μF – 200 V chỉ chạy ở 200 V; đặt 100 V thì C giảm còn 1 μF và năng lượng giảm nửa". Không kết luận thay tôi.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'c4',
+        name: 'Chương IV: Dòng điện. Mạch điện',
+        range: 'Bài 22 – Bài 26 (5 bài · 30 ví dụ)',
+        desc: 'Cường độ dòng điện, điện trở và định luật Ohm, nguồn điện, năng lượng – công suất điện và thực hành đo E, r.',
+        lessons: [
+          {
+            code: 'Bài 22', title: 'Cường độ dòng điện',
+            keywords: ['I = Δq/Δt', 'I = Snve', 'Chiều dòng quy ước'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Bật công tắc đèn cuối phòng sáng ngay dù electron trôi rất chậm. Dự đoán tốc độ v và sự thay đổi của v khi tăng tiết diện dây S gấp đôi.', focus: 'v = I/(Sne) rất nhỏ (~0,1 mm/s), đèn sáng ngay do điện trường lan truyền cỡ 3·10⁸ m/s; giữ nguyên I mà tăng S gấp đôi thì v giảm nửa.', prompt: 'Giải thích bản chất dòng điện trong kim loại, chiều quy ước và liên hệ I = Snve. Đặt 2 câu hỏi để tôi tự kiểm tra vì sao đèn sáng ngay.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'Dây đồng gồm hai đoạn nối tiếp tiết diện S₁ = 2 mm² và S₂ = 1 mm², dòng I = 1,6 A. AI nói đoạn 2 hẹp hơn nên dòng điện bị dồn ứ làm I₂ < I₁.', focus: 'Dòng không đổi qua hai đoạn nối tiếp có I₁ = I₂ = 1,6 A; tại đoạn hẹp S₂ = S₁/2 electron phải dịch chuyển nhanh gấp đôi (v₂ = 2v₁).', prompt: 'Viết nhận định sai cho rằng dòng điện bị dồn ứ ở đoạn dây hẹp hơn và electron chạy từ cực dương sang cực âm để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Pin sạc dự phòng ghi 10 000 mAh, dòng I = 2 A chạy trong 5 phút. AI đổi 10 Ah = 10·60 = 600 C và tính Δq = 2·5 = 10 C.', focus: 'Quên đổi giờ và phút ra giây (1 C = 1 A·s): 10 Ah = 36 000 C; dòng 2 A trong 5 phút (300 s) chuyển điện lượng 600 C.', prompt: 'Đổi 10 000 mAh ra Coulomb và tính điện lượng qua dây khi I = 2 A trong 5 phút, cố ý quên đổi ra giây. Không tiết lộ lỗi trước.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "cường độ dòng điện càng lớn thì tốc độ dịch chuyển có hướng v của hạt tải điện luôn càng lớn".', focus: 'Từ v = I/(Sne), nếu dây mảnh (S nhỏ) mang dòng 1 A thì tốc độ v vẫn lớn hơn dây to (S gấp 10 lần) mang dòng 2 A.', prompt: 'Bảo vệ quan điểm "cường độ dòng điện lớn hơn thì tốc độ trôi v của hạt tải điện luôn lớn hơn". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 lần đo điện lượng Δq qua các khoảng thời gian Δt (10 đến 50 s) với dòng điện không đổi I = 0,50 A.', focus: '(Δq/Δt)_tb = 0,504 A khớp ampe kế; lần 3 (0,520 A) lệch nhiều nhất do phản xạ bấm đồng hồ dừng muộn.', prompt: 'Từ 5 lần đo Δq theo Δt với I = 0,50 A (5,02; 9,96; 15,60; 20,04; 24,95 C), tính Δq/Δt và phân tích lần đo lệch nhất. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phân tích nhiều góc nhìn giải thích vì sao đèn sáng tức thì dù tốc độ trôi của electron rất nhỏ.', focus: 'Phân biệt tốc độ truyền tương tác điện trường (3·10⁸ m/s) với chuyển động dịch chuyển có hướng của từng electron.', prompt: 'Đưa 3 cách giải thích khác nhau cho việc bật công tắc đèn sáng ngay dù electron trôi dưới 0,1 mm/s, nêu giả định và giới hạn để tôi chọn.' }
+            ]
+          },
+          {
+            code: 'Bài 23', title: 'Điện trở. Định luật Ohm',
+            keywords: ['R = U/I', 'Đường đặc trưng V – A', 'Ảnh hưởng nhiệt độ'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Đặt U = 2 V vào điện trở kim loại R = 10 Ω. Dự đoán R khi tăng U lên 4 V và so sánh đường đặc trưng V – A của điện trở với đèn sợi đốt.', focus: 'Ở nhiệt độ không đổi R = 10 Ω giữ nguyên; đường V – A của điện trở là đường thẳng qua gốc tọa độ, còn đèn sợi đốt nóng lên nên đường V – A cong.', prompt: 'Phân tích ý nghĩa R = U/I, định luật Ohm và so sánh đường đặc trưng V – A của điện trở kim loại với đèn sợi đốt. Đặt 2 câu hỏi cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'Đèn 6 V – 3 W ở 2 V có I = 0,25 A (R = 8 Ω); ở 6 V đo được I = 0,50 A. AI nói số liệu 0,50 A bị sai vì R phải luôn bằng 8 Ω.', focus: 'Số liệu 0,50 A khớp đúng 3 W; khi đèn sáng ở 6 V dây tóc nóng lên làm điện trở tăng từ 8 Ω lên 12 Ω.', prompt: 'Viết nhận định sai áp dụng điện trở không đổi cho bóng đèn sợi đốt và kết luận số liệu đo của học sinh bị hỏng để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Đồ thị V – A của R₁ dốc hơn R₂ (tại U = 4 V có I₁ = 0,8 A, I₂ = 0,4 A). AI kết luận R₁ > R₂ vì đường R₁ dốc hơn.', focus: 'Tự mâu thuẫn: độ dốc k = tanα = 1/R nên đường càng dốc thì điện trở càng nhỏ (R₁ = 5 Ω < R₂ = 10 Ω).', prompt: 'So sánh R₁, R₂ từ đồ thị V – A (tại U = 4 V có I₁ = 0,8 A, I₂ = 0,4 A), cố ý kết luận sai quan hệ độ dốc với R. Chờ tôi bắt lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "mọi linh kiện dẫn điện đều có đường đặc trưng vôn – ampe là đường thẳng đi qua gốc tọa độ".', focus: 'Đưa bằng chứng phi tuyến từ SGK: bóng đèn sợi đốt (nóng lên R tăng), điện trở nhiệt NTC/PTC và diode bán dẫn.', prompt: 'Bảo vệ quan điểm "đường đặc trưng V – A của mọi linh kiện điện luôn là đường thẳng qua gốc tọa độ". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 cặp đo (U, I) của điện trở 15 Ω ± 5%: (1,50 V; 0,10 A) đến (7,50 V; 0,47 A).', focus: 'R_tb = 15,10 Ω khớp nhãn; ở U = 7,50 V công suất tỏa nhiệt làm R tăng nhẹ lên 15,96 Ω.', prompt: 'Tính R = U/I từng lần đo và R_tb từ bảng số liệu điện trở 15 Ω sau, giải thích vì sao lần đo cuối R tăng nhẹ. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phát hiện lỗi ngụy biện toán học cho rằng giảm U một nửa thì điện trở dây dẫn kim loại giảm một nửa.', focus: 'R là hằng số đặc trưng của vật dẫn kim loại ở nhiệt độ không đổi; U giảm một nửa thì I giảm một nửa.', prompt: 'Giải bài "U = 12 V thì I = 0,5 A; giảm U còn 6 V thì R bằng bao nhiêu?", cố ý cài lỗi ngụy biện R tỉ lệ thuận với U. Chờ tôi phản biện.' }
+            ]
+          },
+          {
+            code: 'Bài 24', title: 'Nguồn điện',
+            keywords: ['Suất điện động E', 'U = E − Ir', 'I = E/(R + r)'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Pin 1,5 V đo mạch hở được 1,5 V; khi thắp sáng bóng đèn đo hai cực pin còn 1,35 V. Dự đoán phần 0,15 V mất đi nằm ở đâu.', focus: 'Độ giảm thế Ir = 0,15 V rơi trên điện trở trong r của pin; U = E − Ir chỉ bằng E khi mạch hở (I = 0).', prompt: 'Phân biệt suất điện động E với hiệu điện thế mạch ngoài U = E − Ir và giải thích hiện tượng đoản mạch. Đặt 2 câu hỏi kiểm chứng cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'Nguồn E = 6 V, r = 1 Ω nối với R = 5 Ω. AI nói lực điện trường bên trong nguồn là lực lạ, tính I = E/R = 1,2 A và U = 6 V.', focus: 'Lực lạ có bản chất phi tĩnh điện thắng lực điện trường; I = E/(R + r) = 1 A và U = E − Ir = 5 V < 6 V.', prompt: 'Viết nhận định sai nhầm bản chất lực lạ, quên điện trở trong r khi tính I và cho U = E để học sinh phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Mắc R₁ = 4 Ω được I₁ = 2 A; mắc R₂ = 10 Ω được I₂ = 1 A. AI chuyển vế 8 + 2r = 10 + r ra r = −2 Ω và E = 4 V.', focus: 'Kiểm tra tính vô lí vật lí: r không thể âm và E không thể nhỏ hơn U (8 V, 10 V); giải đúng r = +2 Ω và E = 12 V.', prompt: 'Giải bài tìm E, r biết R₁ = 4 Ω ⇒ I₁ = 2 A và R₂ = 10 Ω ⇒ I₂ = 1 A, cố ý chuyển vế sai dấu ra r âm. Chờ tôi phát hiện.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "8 viên pin tiểu 1,5 V mắc nối tiếp có tổng E = 12 V nên thay thế được ắc quy 12 V để khởi động ô tô".', focus: '8 pin tiểu nối tiếp có điện trở trong tổng rất lớn (~8–16 Ω) nên dòng cực đại I_max = E/r chỉ cỡ 1 A, không thể quay mô-tơ đề ô tô như ắc quy (r rất nhỏ).', prompt: 'Bảo vệ quan điểm "có thể dùng 8 pin tiểu 1,5 V nối tiếp thay cho ắc quy 12 V để khởi động ô tô". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 cặp đo (I, U) của nguồn điện: (0,20; 5,70), (0,40; 5,40), (0,60; 5,10), (0,80; 4,65), (1,00; 4,50).', focus: 'Từ U = E − Ir tìm được E = 6,0 V, r = 1,5 Ω; phát hiện điểm 4 (4,65 V) lệch khỏi đường thẳng do tiếp xúc biến trở.', prompt: 'Xác định E, r từ 5 cặp (I; U) sau, chỉ ra điểm lệch nhiều nhất và giải thích ý nghĩa giao điểm đồ thị với 2 trục tọa độ. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng nhận định "khi nguồn bị đoản mạch, U hai cực bằng E và dòng điện bằng 0".', focus: 'Phân biệt trạng thái mạch hở (I = 0, U = E) với đoản mạch (R ≈ 0, I = E/r rất lớn, U ≈ 0).', prompt: 'Phân tích nhận định "Khi nguồn điện bị đoản mạch thì U hai cực bằng E và dòng điện bằng 0" theo U = E − Ir. Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 25', title: 'Năng lượng điện và công suất điện',
+            keywords: ['W = UIt', 'P = UI', 'Q = I²Rt'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Hai đèn Đ1 (220 V – 100 W) và Đ2 (220 V – 40 W). Dự đoán đèn nào điện trở lớn hơn và đèn nào sáng hơn khi mắc song song vs nối tiếp vào 220 V.', focus: 'R₁ = 484 Ω < R₂ = 1210 Ω; mắc song song vào 220 V thì Đ1 (100 W) sáng hơn; mắc nối tiếp vào 220 V thì cùng I nên Đ2 (R₂ lớn hơn) sáng hơn.', prompt: 'So sánh điện trở và độ sáng thực tế của đèn 220 V – 100 W và 220 V – 40 W khi mắc song song và nối tiếp vào 220 V. Đặt 2 câu hỏi cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'Quạt điện mini 12 V – 1,5 A (P = 18 W). AI nói theo định luật Jun – Len-xơ, toàn bộ 18 J mỗi giây đều biến thành nhiệt làm nóng cuộn dây.', focus: 'Chỉ mạch thuần trở mới có A = Q = I²Rt; với quạt điện/động cơ, phần lớn điện năng chuyển thành cơ năng làm quay cánh quạt (Q < A).', prompt: 'Viết nhận định sai cho rằng toàn bộ điện năng của quạt điện đều chuyển hóa thành nhiệt năng theo Q = I²Rt để tôi phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Bếp điện 220 V – 1000 W mắc vào nguồn 110 V dùng trong 5 phút. AI tính công suất giảm nửa còn 500 W và điện năng A = 500·5 = 2500 J.', focus: 'P = U²/R tỉ lệ với U² nên U giảm 2 lần thì P giảm 4 lần còn 250 W; đổi 5 phút = 300 s ⇒ A = 75 000 J.', prompt: 'Tính công suất thực tế và điện năng tiêu thụ trong 5 phút của bếp 220 V – 1000 W khi mắc vào 110 V, cố ý sai tỉ lệ U² và quên đổi giây. Chờ tôi sửa.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "công suất tiêu thụ của bóng đèn luôn bằng đúng con số ghi trên vỏ đèn bất kể mắc vào nguồn nào".', focus: 'Số ghi trên nhãn là công suất định mức chỉ đạt được khi mắc đúng hiệu điện thế định mức; thực tế phụ thuộc U và I trong mạch.', prompt: 'Bảo vệ quan điểm "công suất tiêu thụ của thiết bị điện luôn bằng công suất định mức ghi trên nhãn". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng ước tính điện năng 30 ngày của 5 thiết bị gia đình (bình nóng lạnh, nồi cơm, quạt, đèn LED, máy tính) theo kWh.', focus: 'Giải thích vì sao tính theo công suất nhãn thường cao hơn hóa đơn thực tế (thiết bị có rơ-le tự ngắt / chế độ ủ) và đề xuất tiết kiệm điện.', prompt: 'Kiểm tra bảng tính kWh 30 ngày của 5 thiết bị gia đình sau (giá 2 500 đ/kWh) và giải thích chênh lệch so với công tơ thực tế. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Kiểm chứng mệnh đề "công dòng điện luôn bằng nhiệt lượng tỏa ra và kWh là đơn vị công suất".', focus: 'kWh là đơn vị năng lượng điện (1 kWh = 3,6·10⁶ J), không phải công suất; A = Q chỉ đúng cho đoạn mạch thuần trở.', prompt: 'Phân tích nhận định "Công dòng điện qua mọi đoạn mạch luôn bằng nhiệt lượng tỏa ra và kWh là đơn vị công suất". Không kết luận thay tôi.' }
+            ]
+          },
+          {
+            code: 'Bài 26', title: 'Thực hành: Đo E và r của pin điện hóa',
+            keywords: ['Đồ thị U(I) = E − Ir', 'Điện trở bảo vệ R₀', 'Sai số dụng cụ đo'],
+            gps: [
+              { gp: 'GP 1 · Quy trình 5 bước', situation: 'Đo E, r của pin 1,5 V bằng biến trở, khóa K, ampe kế, vôn kế và điện trở bảo vệ R₀. Dự đoán vì sao cần nhiều lần đo và cần có R₀.', focus: 'U = E − Ir có 2 ẩn nên cần vẽ đồ thị nhiều cặp (I, U); điện trở R₀ chống đoản mạch bảo vệ pin và ampe kế khi chỉnh biến trở về 0.', prompt: 'Trình bày cơ sở lí thuyết, vai trò điện trở bảo vệ R₀ và cách đọc E, r của pin từ đồ thị U(I). Đặt 2 câu hỏi kiểm chứng cho tôi.' },
+              { gp: 'GP 2 · Tình huống có vấn đề', situation: 'Đo pin mới: hở mạch 1,52 V; đóng mạch thu được M(0,10 A; 1,40 V) và N(0,40 A; 1,04 V). AI tính r = 1,40/0,10 = 14 Ω và nói thí nghiệm thất bại.', focus: 'U/I là điện trở mạch ngoài R, không phải r; tính đúng r = (1,40 − 1,04)/(0,40 − 0,10) = 1,2 Ω và E = 1,52 V trùng khớp hoàn toàn.', prompt: 'Viết nhận định sai lấy tỉ số U/I gán cho điện trở trong r của pin để học sinh tính lại đúng E, r và phản biện.' },
+              { gp: 'GP 3 · AI nói sai – HS tìm đúng', situation: 'Học sinh mắc nhầm vôn kế nối tiếp trong mạch chính. AI nói I ≈ 0 nhưng lại khẳng định chỉnh biến trở thì số chỉ ampe kế đổi đều từ 0,1 đến 0,5 A.', focus: 'Tự mâu thuẫn trực tiếp: điện trở vôn kế rất lớn nên tổng trở mạch không đổi khi vặn biến trở, kim ampe kế luôn đứng yên tại 0.', prompt: 'Phân tích hiện tượng khi mắc nhầm vôn kế nối tiếp trong mạch chính đo E, r của pin, cố ý cài nhận định tự mâu thuẫn về số chỉ ampe kế. Chờ tôi bắt lỗi.' },
+              { gp: 'GP 4 · Tranh biện khoa học', situation: 'Tranh biện: AI khẳng định "chỉ cần đo bằng vôn kế khi khóa K mở là biết chính xác tuyệt đối suất điện động E, không cần vẽ đồ thị".', focus: 'Vôn kế thực có điện trở hữu hạn R_V nên vẫn có dòng nhỏ chạy qua làm U_V = E·R_V/(R_V + r) < E; cần vẽ đồ thị nhiều điểm để giảm sai số.', prompt: 'Bảo vệ quan điểm "đo vôn kế khi khóa K mở cho giá trị chính xác tuyệt đối của suất điện động E". Đưa 3 luận điểm và chờ tôi phản biện.' },
+              { gp: 'GP 5 · Phân tích thí nghiệm', situation: 'Bảng 5 cặp đo (I, U) của pin 1,5 V: 4 lần đầu khớp E = 1,52 V, r = 1,20 Ω; riêng lần 5 (I = 0,50 A, U = 0,82 V) bị sụt áp mạnh.', focus: 'Đóng mạch lâu ở dòng xả lớn làm pin bị phân cực hóa học và nóng lên khiến r tăng thực sự; cần ngắt khóa K ngay sau khi đọc số liệu.', prompt: 'Xử lí 5 cặp (I; U) đo pin điện hóa sau, giải thích vì sao lần đo I = 0,50 A bị sụt áp mạnh bất thường và cách khắc phục. Không sửa số liệu.' },
+              { gp: 'GP 6 · Ngân hàng câu lệnh', situation: 'Phân tích bài xử lí số liệu đồ thị U(I) qua hai điểm (0,2 A; 5,6 V) và (0,5 A; 5,0 V) có cài lỗi dấu âm cho điện trở trong.', focus: 'Hệ số góc đồ thị U(I) là −r = (5,0 − 5,6)/(0,5 − 0,2) = −2 Ω ⇒ r = +2 Ω > 0 và E = 6,0 V.', prompt: 'Giải bài tìm E, r từ hai điểm trên đồ thị U(I): (0,2 A; 5,6 V) và (0,5 A; 5,0 V), cố ý quên dấu trừ của hệ số góc để ra r âm. Chờ tôi phản biện.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+
+    // ==================== TRẠNG THÁI & LOGIC CHÍNH ====================
+    let activeExamKey = 'exam1';
+    let isSubmitted = false;
+    let activeChapIdx = 0;
+    let activeLessonIdx = 0;
+    let activeGpIdx = 0;
+    let viewedMap = {};
+    const chatHistories = {};
+
+    try { viewedMap = JSON.parse(localStorage.getItem('vatli11_ai_viewed') || '{}'); } catch (e) { viewedMap = {}; }
+
+    if (window.location.protocol === 'file:') {
+      document.getElementById('local-warning').style.display = 'block';
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function switchExam(key) {
+      activeExamKey = key;
+      isSubmitted = false;
+      document.getElementById('exam-btn-1').classList.toggle('active', key === 'exam1');
+      document.getElementById('exam-btn-2').classList.toggle('active', key === 'exam2');
+      document.getElementById('result-panel').style.display = 'none';
+      document.getElementById('ai-grade-status').textContent = '';
+      renderExamQuestions();
+      updateLiveProgress();
+    }
+
+    function renderSurvey() {
+      const likertLabels = ['1 - Rất ít / Không bao giờ', '2 - Hiếm khi', '3 - Thỉnh thoảng', '4 - Thường xuyên', '5 - Luôn luôn'];
+      document.getElementById('survey-container').innerHTML = surveyQuestions.map((text, idx) => `
+        <div class="likert-row">
+          <div style="font-weight:bold;">${text}</div>
+          <div class="likert-scale">
+            ${[1,2,3,4,5].map(val => `
+              <label class="likert-pill">
+                <input type="radio" name="sv_${idx}" value="${val}"> ${likertLabels[val-1]}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderExamQuestions() {
+      const ex = EXAMS[activeExamKey];
+      document.getElementById('exam-intro-box').innerHTML = ex.introHtml;
+      document.getElementById('banner-p1').innerHTML = `<h2>${ex.p1Title}</h2><p>${ex.p1Desc}</p>`;
+      document.getElementById('banner-p2').innerHTML = `<h2>${ex.p2Title}</h2><p>${ex.p2Desc}</p>`;
+      document.getElementById('banner-p3').innerHTML = `<h2>${ex.p3Title}</h2><p>${ex.p3Desc}</p>`;
+
+      document.getElementById('part1-container').innerHTML = ex.part1.map(q => `
+        <div class="sketch-box-alt">
+          <span class="badge">${q.tag}</span>
+          <div class="q-title">${q.text}</div>
+          <div class="options-list">
+            ${q.options.map((opt, idx) => `
+              <label class="option-label">
+                <input type="radio" name="${q.id}" value="${idx}">
+                <span><strong>${['A','B','C','D'][idx]}.</strong> ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="feedback-box" id="fb-${q.id}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('part2-container').innerHTML = ex.part2.map(q => `
+        <div class="sketch-box-alt">
+          <span class="badge badge-blue">${q.tag}</span>
+          ${q.items.map(item => `
+            <div class="tf-item">
+              <div>${item.text}</div>
+              <div class="tf-controls">
+                <label class="tf-btn"><input type="radio" name="${q.id}_${item.key}" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="${q.id}_${item.key}" value="false"> Sai</label>
+              </div>
+              <div class="feedback-box" id="fb-${q.id}_${item.key}"></div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      document.getElementById('part3-container').innerHTML = ex.part3.map(q => `
+        <div class="sketch-box-alt">
+          <span class="badge badge-green">${q.tag}</span>
+          <div class="q-title">${q.text}</div>
+          <div class="short-answer-box">
+            <label for="ans-${q.id}" style="font-weight:bold;">Câu trả lời của bạn:</label>
+            <textarea id="ans-${q.id}"></textarea>
+          </div>
+          <div class="feedback-box feedback-info" id="fb-${q.id}">
+            <strong>Gợi ý chấm điểm:</strong> ${q.sample}
+          </div>
+          <div class="ai-grade-result" id="ai-res-${q.id}"></div>
+          <div class="self-grade-bar" id="sg-${q.id}">
+            <button type="button" class="btn-secondary btn-ai" style="padding:5px 12px; font-size:14px;" onclick="gradeSingleWithAI('${q.id}', this)">✨ Chấm câu này bằng AI</button>
+            <span style="font-size:15px;">hoặc tự đối chiếu:</span>
+            <label class="tf-btn"><input type="radio" name="grade_${q.id}" value="1" onchange="recalculateAll()"> Đạt (1 đ)</label>
+            <label class="tf-btn"><input type="radio" name="grade_${q.id}" value="0" onchange="recalculateAll()"> Chưa đạt (0 đ)</label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSixSolutions() {
+      document.getElementById('six-solutions-grid').innerHTML = sixSolutionsData.map(s => `
+        <div class="gp-card">
+          <span class="badge badge-yellow">${s.num}</span>
+          <h3 style="font-size:18px; margin:6px 0;">${s.title}</h3>
+          <p style="font-size:16.5px; margin-bottom:6px;"><strong>Mục tiêu:</strong> ${s.goal}</p>
+          <p style="font-size:15.5px; color:#1d4ed8; margin-bottom:6px;"><strong>Tiêu chí rèn luyện:</strong> ${s.criteria}</p>
+          <p style="font-size:15.5px; background:#fefce8; padding:6px 9px; border-radius:8px; border:1.5px dashed #2c2a29;"><strong>Nguyên tắc dùng AI:</strong> ${s.tip}</p>
+        </div>
+      `).join('');
+    }
+
+    function getLevelInfo(total) {
+      if (total >= 23) {
+        return {
+          badge: 'Cấp 4 – Tốt (23–27)', bg: '#bbf7d0',
+          roadmap: `<p><strong>Trọng tâm ưu tiên:</strong> GP 4 (Tranh biện khoa học) · GP 5 (Phân tích thí nghiệm) · GP 6 (Tối ưu câu lệnh).</p>
+            <ul>
+              <li><strong>Tuần 1–2:</strong> Yêu cầu AI đóng vai người phản biện khó tính chất vấn điều kiện áp dụng công thức Vật lí 11.</li>
+              <li><strong>Tuần 3–4:</strong> Xử lí bảng số liệu thực nghiệm phức tạp, phát hiện điểm ngoại lai và giải thích nguyên nhân vật lí.</li>
+              <li><strong>Tuần 5–6:</strong> So sánh nhiều góc nhìn và giới hạn mô hình thực tế cho cùng hiện tượng.</li>
+              <li><strong>Tuần 7–8:</strong> Tự biên soạn bộ câu lệnh chuẩn hỗ trợ bạn học cùng lớp.</li>
+            </ul>`
+        };
+      }
+      if (total >= 18) {
+        return {
+          badge: 'Cấp 3 – Khá (18–22)', bg: '#dbeafe',
+          roadmap: `<p><strong>Trọng tâm ưu tiên:</strong> GP 2 (Tình huống có vấn đề) · GP 3 (AI nói sai – HS tìm đúng) · GP 4 (Tranh biện).</p>
+            <ul>
+              <li><strong>Tuần 1–2:</strong> Rèn kỹ năng phát hiện ngụy biện và điều kiện áp dụng trong lập luận của AI.</li>
+              <li><strong>Tuần 3–4:</strong> Thực hành hoạt động "AI nói sai – Học sinh tìm đúng" theo cặp đôi.</li>
+              <li><strong>Tuần 5–6:</strong> Tranh biện theo luật với AI, mỗi luận điểm đều kèm dẫn chứng công thức hoặc đồ thị.</li>
+              <li><strong>Tuần 7–8:</strong> Phân tích sai số thực hành và kiểm chứng chéo kết quả của AI.</li>
+            </ul>`
+        };
+      }
+      if (total >= 11) {
+        return {
+          badge: 'Cấp 2 – Đạt (11–17)', bg: '#fef08a',
+          roadmap: `<p><strong>Trọng tâm ưu tiên:</strong> GP 1 (Quy trình 5 bước) · GP 3 (AI nói sai – HS tìm đúng) · GP 2 (Tình huống có vấn đề).</p>
+            <ul>
+              <li><strong>Tuần 1–2:</strong> Tuân thủ quy trình 5 bước: luôn ghi dự đoán ra nháp trước khi nhập câu lệnh cho AI.</li>
+              <li><strong>Tuần 3–4:</strong> Luyện nhận diện các lỗi sai phổ biến của AI về dấu, đơn vị và điều kiện biên.</li>
+              <li><strong>Tuần 5–6:</strong> Đặt câu hỏi ngược cho AI về giới hạn áp dụng của từng định luật.</li>
+              <li><strong>Tuần 7–8:</strong> Thực hành đối chiếu số liệu thí nghiệm với AI mà không sửa số liệu gốc.</li>
+            </ul>`
+        };
+      }
+      return {
+        badge: 'Cấp 1 – Cần phát triển (0–10)', bg: '#fecdd3',
+        roadmap: `<p><strong>Trọng tâm ưu tiên:</strong> GP 1 (Quy trình 5 bước) · GP 6 (Câu lệnh gợi mở từng bước) · Củng cố bản chất.</p>
+          <ul>
+            <li><strong>Tuần 1–2:</strong> Tóm tắt công thức và khái niệm cốt lõi từng bài trước khi tương tác với AI.</li>
+            <li><strong>Tuần 3–4:</strong> Dùng mẫu câu lệnh buộc AI chỉ gợi ý từng bước và đặt câu hỏi kiểm tra, không giải hộ.</li>
+            <li><strong>Tuần 5–6:</strong> Tập kiểm tra tính hợp lí bản chất và đơn vị của mọi kết luận AI đưa ra.</li>
+            <li><strong>Tuần 7–8:</strong> Tự viết kết luận ngắn và làm lại bài kiểm tra để đo mức tiến bộ.</li>
+          </ul>`
+      };
+    }
+
+    function recalculateAll() {
+      if (!isSubmitted) return;
+      const ex = EXAMS[activeExamKey];
+      let p1 = 0, p2 = 0, p3 = 0, unanswered = 0;
+      const critCorrect = [0,0,0,0,0,0];
+      const critTotal = [0,0,0,0,0,0];
+
+      ex.part1.forEach(q => {
+        critTotal[q.criterion]++;
+        const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.style.display = 'block';
+        if (!chosen) {
+          unanswered++;
+          fb.className = 'feedback-box feedback-wrong';
+          fb.innerHTML = `<strong>Chưa chọn.</strong> Đáp án đúng: <strong>${['A','B','C','D'][q.answer]}</strong>. ${q.explain}`;
+        } else if (parseInt(chosen.value, 10) === q.answer) {
+          p1++;
+          critCorrect[q.criterion]++;
+          fb.className = 'feedback-box feedback-correct';
+          fb.innerHTML = `<strong>Chính xác!</strong> ${q.explain}`;
+        } else {
+          fb.className = 'feedback-box feedback-wrong';
+          fb.innerHTML = `<strong>Chưa đúng.</strong> Đáp án đúng: <strong>${['A','B','C','D'][q.answer]}</strong>. ${q.explain}`;
+        }
+      });
+
+      ex.part2.forEach(q => {
+        q.items.forEach(item => {
+          critTotal[item.criterion]++;
+          const chosen = document.querySelector(`input[name="${q.id}_${item.key}"]:checked`);
+          const fb = document.getElementById(`fb-${q.id}_${item.key}`);
+          fb.style.display = 'block';
+          const ansText = item.answer ? 'Đúng' : 'Sai';
+          if (!chosen) {
+            unanswered++;
+            fb.className = 'feedback-box feedback-wrong';
+            fb.innerHTML = `<strong>Chưa chọn.</strong> Đáp án: <strong>${ansText}</strong>. ${item.explain}`;
+          } else if ((chosen.value === 'true') === item.answer) {
+            p2++;
+            critCorrect[item.criterion]++;
+            fb.className = 'feedback-box feedback-correct';
+            fb.innerHTML = `<strong>Đúng!</strong> ${item.explain}`;
+          } else {
+            fb.className = 'feedback-box feedback-wrong';
+            fb.innerHTML = `<strong>Chưa đúng.</strong> Đáp án: <strong>${ansText}</strong>. ${item.explain}`;
+          }
+        });
+      });
+
+      let p3Unchecked = 0;
+      ex.part3.forEach(q => {
+        critTotal[q.criterion]++;
+        const txt = document.getElementById(`ans-${q.id}`).value.trim();
+        document.getElementById(`fb-${q.id}`).style.display = 'block';
+        document.getElementById(`sg-${q.id}`).style.display = 'flex';
+        const gr = document.querySelector(`input[name="grade_${q.id}"]:checked`);
+        if (!txt) unanswered++;
+        if (gr) {
+          const val = parseInt(gr.value, 10);
+          p3 += val;
+          critCorrect[q.criterion] += val;
+        } else {
+          p3Unchecked++;
+        }
+      });
+
+      let svSum = 0, svCount = 0;
+      surveyQuestions.forEach((_, idx) => {
+        const c = document.querySelector(`input[name="sv_${idx}"]:checked`);
+        if (c) { svSum += parseInt(c.value, 10); svCount++; }
+      });
+
+      const maxP1 = ex.part1.length;
+      const maxP2 = 16;
+      const maxP3 = ex.part3.length;
+      const total = p1 + p2 + p3;
+      const pct = Math.round((total / 27) * 100);
+      const lvl = getLevelInfo(total);
+
+      const name = document.getElementById('student-name').value.trim() || 'Học sinh Vật lí 11';
+      const cls = document.getElementById('student-class').value.trim();
+      document.getElementById('student-summary').textContent = `${name}${cls ? ' · ' + cls : ''} · ${ex.name}`;
+
+      document.getElementById('total-score-display').textContent = `${total}/27`;
+      const lvlBadge = document.getElementById('level-badge');
+      lvlBadge.textContent = lvl.badge;
+      lvlBadge.style.background = lvl.bg;
+
+      document.getElementById('survey-score-display').textContent = `${svSum}/30`;
+      const svBadge = document.getElementById('survey-badge');
+      if (svCount < 6) svBadge.textContent = `Đã trả lời ${svCount}/6 câu khảo sát`;
+      else if (svSum >= 24) svBadge.textContent = 'Chủ động phản biện AI cao';
+      else if (svSum >= 16) svBadge.textContent = 'Có ý thức kiểm chứng AI';
+      else svBadge.textContent = 'Dễ lệ thuộc câu trả lời AI';
+
+      const parts = [
+        { name: 'Phần I (Trắc nghiệm)', s: p1, m: maxP1, r: p1/maxP1 },
+        { name: 'Phần II (Đúng / Sai)', s: p2, m: maxP2, r: p2/maxP2 },
+        { name: 'Phần III (Tự luận ngắn)', s: p3, m: maxP3, r: p3/maxP3 }
+      ].sort((a,b) => b.r - a.r);
+
+      const fbLines = [
+        `Bạn đạt <strong>${total}/27 đơn vị (${pct}%)</strong>, xếp mức <strong>${lvl.badge}</strong>; điểm khảo sát hành vi AI: <strong>${svSum}/30</strong>.`,
+        `Chi tiết: Phần I <strong>${p1}/${maxP1}</strong> · Phần II <strong>${p2}/${maxP2}</strong> · Phần III <strong>${p3}/${maxP3}</strong>.`,
+        `Phần làm tốt nhất: <strong>${parts[0].name}</strong> (${parts[0].s}/${parts[0].m}); phần cần ưu tiên rèn luyện: <strong>${parts[2].name}</strong> (${parts[2].s}/${parts[2].m}).`
+      ];
+      if (p3Unchecked > 0) {
+        fbLines.push(`<strong>Lưu ý Phần III:</strong> Còn ${p3Unchecked} câu tự luận ngắn chưa chấm — hãy bấm nút <strong>✨ Chấm toàn bộ tự luận Phần III bằng Gemini AI</strong> ở trên (hoặc tự đối chiếu ở Phần III) để chốt điểm tổng.`);
+      } else if (unanswered > 0) {
+        fbLines.push(`Bạn còn <strong>${unanswered}</strong> câu/ý bỏ trống trong bài làm; nên hoàn thiện đủ để kết quả phản ánh sát năng lực nhất.`);
+      } else {
+        fbLines.push(`Bạn đã hoàn thành đầy đủ phần khảo sát và cả 3 phần bài kiểm tra.`);
+      }
+      document.getElementById('auto-feedback-list').innerHTML = fbLines.map(l => `<li>${l}</li>`).join('');
+
+      const critStats = criteriaNames.map((cname, i) => {
+        const ratio = critTotal[i] ? Math.round((critCorrect[i] / critTotal[i]) * 100) : 0;
+        return { name: cname, c: critCorrect[i], t: critTotal[i], ratio };
+      });
+
+      document.getElementById('criteria-bars').innerHTML = critStats.map(st => `
+        <div class="criteria-bar-wrap">
+          <div class="criteria-bar-head">
+            <span>${st.name}</span>
+            <span>${st.c}/${st.t} (${st.ratio}%)</span>
+          </div>
+          <div class="criteria-track">
+            <div class="criteria-fill" style="width:${st.ratio}%; background:${st.ratio >= 75 ? '#4ade80' : st.ratio >= 50 ? '#facc15' : '#f87171'};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const weakCriteria = [...critStats].sort((a,b) => a.ratio - b.ratio).slice(0, 2).map(x => x.name);
+      document.getElementById('priority-advice').textContent = `Ưu tiên luyện tập trước: ${weakCriteria.join(' và ')}.`;
+      document.getElementById('roadmap-content').innerHTML = lvl.roadmap;
+      document.getElementById('result-panel').style.display = 'block';
+    }
+
+    // ==================== GỌI GEMINI AI CHẤM TỰ LUẬN PHẦN III ====================
+    async function gradeSingleWithAI(qid, btnEl) {
+      const ex = EXAMS[activeExamKey];
+      const q = ex.part3.find(item => item.id === qid);
+      if (!q) return;
+
+      const studentAnswer = document.getElementById(`ans-${qid}`).value.trim();
+      const resBox = document.getElementById(`ai-res-${qid}`);
+      resBox.style.display = 'block';
+
+      if (!studentAnswer) {
+        resBox.innerHTML = `<strong>Gemini AI (0/1 đơn vị):</strong> Bạn chưa nhập câu trả lời cho câu hỏi này.`;
+        const r0 = document.querySelector(`input[name="grade_${qid}"][value="0"]`);
+        if (r0) r0.checked = true;
+        recalculateAll();
+        return;
+      }
+
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Đang chấm bằng AI...'; }
+      resBox.innerHTML = '<em>Gemini AI đang đọc và phân tích lập luận phản biện của bạn...</em>';
+
+      try {
+        const resp = await fetch('/api/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'grade',
+            question: q.text,
+            sample: q.sample,
+            studentAnswer
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.error) {
+          resBox.innerHTML = `<strong style="color:#be123c;">Không thể gọi Gemini AI:</strong> ${data.error || 'Lỗi kết nối.'} (Bạn có thể tự chọn Đạt / Chưa đạt bên dưới).`;
+        } else {
+          const sc = data.score === 1 ? 1 : 0;
+          resBox.innerHTML = `<strong style="color:${sc ? '#15803d' : '#be123c'};">✨ Gemini AI chấm: ${sc}/1 đơn vị</strong><br>${data.comment}`;
+          const radio = document.querySelector(`input[name="grade_${qid}"][value="${sc}"]`);
+          if (radio) radio.checked = true;
+          recalculateAll();
+        }
+      } catch (err) {
+        resBox.innerHTML = `<strong style="color:#be123c;">Chưa kết nối máy chủ AI (/api/gemini):</strong> Hãy deploy lên Vercel theo file hướng dẫn để bật tính năng này, hoặc tự đối chiếu đáp án bên dưới.`;
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = '✨ Chấm lại bằng AI'; }
+      }
+    }
+
+    document.getElementById('grade-all-ai-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('grade-all-ai-btn');
+      const statusEl = document.getElementById('ai-grade-status');
+      const ex = EXAMS[activeExamKey];
+      btn.disabled = true;
+      statusEl.textContent = 'Đang gửi lần lượt các câu Phần III cho Gemini AI chấm...';
+
+      for (let i = 0; i < ex.part3.length; i++) {
+        statusEl.textContent = `Đang chấm câu ${i + 1}/${ex.part3.length} bằng Gemini AI...`;
+        await gradeSingleWithAI(ex.part3[i].id, null);
+      }
+
+      statusEl.textContent = 'Đã hoàn tất chấm Phần III bằng Gemini AI! Bạn có thể cuộn lên Phần III xem nhận xét chi tiết từng câu.';
+      btn.disabled = false;
+    });
+
+    document.getElementById('submit-btn').addEventListener('click', () => {
+      isSubmitted = true;
+      recalculateAll();
+      document.getElementById('result-panel').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      isSubmitted = false;
+      document.getElementById('quiz-form').reset();
+      document.querySelectorAll('.feedback-box, .self-grade-bar, .ai-grade-result').forEach(el => el.style.display = 'none');
+      document.getElementById('result-panel').style.display = 'none';
+      document.getElementById('ai-grade-status').textContent = '';
+      updateLiveProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('goto-bank-btn').addEventListener('click', () => {
+      document.querySelector('.tab-btn[data-tab="tab-bank"]').click();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const ex = EXAMS[activeExamKey];
+      const name = (document.getElementById('student-name').value.trim() || 'An_danh').replace(/,/g, ' ');
+      const cls = (document.getElementById('student-class').value.trim() || '11').replace(/,/g, ' ');
+      const totalText = document.getElementById('total-score-display').textContent;
+      const levelText = document.getElementById('level-badge').textContent;
+      const svText = document.getElementById('survey-score-display').textContent;
+      const now = new Date().toLocaleString('vi-VN').replace(/,/g, '');
+
+      const svAnswers = surveyQuestions.map((_, idx) => {
+        const c = document.querySelector(`input[name="sv_${idx}"]:checked`);
+        return c ? c.value : '';
+      });
+
+      const p3Headers = ex.part3.map(q => q.id.toUpperCase());
+      const p3Answers = ex.part3.map(q => {
+        const val = document.getElementById(`ans-${q.id}`).value.trim().replace(/[\r\n,]+/g, ' ');
+        return `"${val}"`;
+      });
+
+      const headers = ['Thoi_gian','De_kiem_tra','Ho_ten','Lop_Nhom','Khao_sat_AI','Diem_TDPB','Xep_loai','KS1','KS2','KS3','KS4','KS5','KS6', ...p3Headers];
+      const row = [now, `"${ex.name}"`, `"${name}"`, `"${cls}"`, svText, totalText, `"${levelText}"`, ...svAnswers, ...p3Answers];
+
+      const csvContent = '\uFEFF' + headers.join(',') + '\n' + row.join(',');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Ket_qua_TDPB_${activeExamKey}_${name.replace(/\s+/g, '_')}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ==================== KHO 156 VÍ DỤ & CHAT AI TRỰC TIẾP ====================
+    function saveViewed() {
+      try { localStorage.setItem('vatli11_ai_viewed', JSON.stringify(viewedMap)); } catch (e) {}
+    }
+
+    function getLessonViewedCount(chapId, lIdx) {
+      let cnt = 0;
+      for (let g = 0; g < 6; g++) if (viewedMap[`${chapId}_${lIdx}_${g}`]) cnt++;
+      return cnt;
+    }
+
+    function getChapterViewedCount(chap) {
+      let cnt = 0;
+      chap.lessons.forEach((_, lIdx) => { cnt += getLessonViewedCount(chap.id, lIdx); });
+      return cnt;
+    }
+
+    function getCurrentChatKey() {
+      const chap = chaptersData[activeChapIdx];
+      return `${chap.id}_${activeLessonIdx}_${activeGpIdx}`;
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('ai-chat-messages');
+      if (!box) return;
+      const key = getCurrentChatKey();
+      const hist = chatHistories[key] || [];
+      if (hist.length === 0) {
+        box.innerHTML = `<div style="color:#64748b; font-size:16px; text-align:center; padding:12px;">Bấm <strong>"🚀 Bắt đầu phiên AI với câu lệnh mẫu"</strong> hoặc nhập dự đoán/phản biện của bạn bên dưới để trao đổi trực tiếp với Gemini AI.</div>`;
+        return;
+      }
+      box.innerHTML = hist.map(m => `
+        <div class="chat-bubble ${m.role === 'user' ? 'user' : 'model'}">
+          <strong>${m.role === 'user' ? 'Bạn:' : 'Gemini AI:'}</strong><br>${escapeHtml(m.text)}
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    async function sendChatToAI(customMsg) {
+      const chap = chaptersData[activeChapIdx];
+      const lesson = chap.lessons[activeLessonIdx];
+      const gpObj = lesson.gps[activeGpIdx];
+      const key = getCurrentChatKey();
+      if (!chatHistories[key]) chatHistories[key] = [];
+
+      const inputEl = document.getElementById('ai-chat-input');
+      const sendBtn = document.getElementById('ai-chat-send-btn');
+      const startBtn = document.getElementById('ai-chat-start-btn');
+      const msg = (customMsg !== undefined ? customMsg : inputEl.value).trim();
+      if (!msg) return;
+
+      if (customMsg === undefined) inputEl.value = '';
+      const priorHistory = [...chatHistories[key]];
+      chatHistories[key].push({ role: 'user', text: msg });
+      renderChatMessages();
+
+      if (sendBtn) sendBtn.disabled = true;
+      if (startBtn) startBtn.disabled = true;
+
+      const systemPrompt = `Bạn là trợ lí học tập môn Vật lí 11 (SGK Kết nối tri thức với cuộc sống), đang đồng hành với học sinh trong ${chap.name}, ${lesson.code}: ${lesson.title} – ${gpObj.gp}.
+Bối cảnh tình huống: ${gpObj.situation}
+Nguyên tắc sư phạm BẮT BUỘC:
+1. Trả lời bằng tiếng Việt ngắn gọn, rõ ràng, dễ hiểu (tối đa 150-200 từ mỗi lượt).
+2. Thực hiện đúng vai trò của giải pháp (nếu là GP 3 "AI nói sai – HS tìm đúng" hoặc GP 4 "Tranh biện", KHÔNG tự tiết lộ chỗ sai trước khi học sinh chỉ ra và chứng minh).
+3. Luôn khuyến khích học sinh tự lập luận bằng công thức, đồ thị hoặc hiện tượng vật lí; đặt câu hỏi phản biện lại học sinh.`;
+
+      try {
+        const resp = await fetch('/api/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'chat',
+            systemPrompt,
+            history: priorHistory,
+            message: msg
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.error) {
+          chatHistories[key].push({ role: 'model', text: `⚠️ ${data.error || 'Không thể kết nối Gemini AI.'}` });
+        } else {
+          chatHistories[key].push({ role: 'model', text: data.reply });
+        }
+      } catch (err) {
+        chatHistories[key].push({
+          role: 'model',
+          text: '⚠️ Không kết nối được /api/gemini. Hãy đảm bảo trang web đã được deploy lên Vercel và đã cấu hình GEMINI_API_KEY (xem file HUONG_DAN_DEPLOY_VERCEL.md).'
+        });
+      } finally {
+        if (sendBtn) sendBtn.disabled = false;
+        if (startBtn) startBtn.disabled = false;
+        renderChatMessages();
+      }
+    }
+
+    function clearCurrentChat() {
+      chatHistories[getCurrentChatKey()] = [];
+      renderChatMessages();
+    }
+
+    function renderBank() {
+      const chap = chaptersData[activeChapIdx];
+      const lesson = chap.lessons[activeLessonIdx];
+      viewedMap[`${chap.id}_${activeLessonIdx}_${activeGpIdx}`] = true;
+      saveViewed();
+
+      let totalViewed = 0;
+      chaptersData.forEach(c => { totalViewed += getChapterViewedCount(c); });
+      document.getElementById('overall-progress-text').textContent = `${totalViewed}/156 giải pháp đã xem`;
+
+      document.getElementById('chapter-selector').innerHTML = chaptersData.map((c, idx) => {
+        const vCount = getChapterViewedCount(c);
+        const maxCount = c.lessons.length * 6;
+        return `
+          <button type="button" class="chap-btn ${idx === activeChapIdx ? 'active' : ''}" onclick="selectChapter(${idx})">
+            <div><strong>${c.name}</strong></div>
+            <div style="font-size:13.5px; color:#475569; margin-top:2px;">${c.lessons.length} bài · Đã xem ${vCount}/${maxCount}</div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('chapter-banner').innerHTML = `
+        <div style="font-size:15px; font-weight:bold; color:#92400e;">Vật lí 11 (Kết nối tri thức với cuộc sống) · ${chap.range}</div>
+        <h2 style="font-size:23px; margin:4px 0;">${chap.name}</h2>
+        <p style="font-size:17px;">${chap.desc}</p>
+      `;
+
+      document.getElementById('lesson-grid').innerHTML = chap.lessons.map((l, idx) => {
+        const lViewed = getLessonViewedCount(chap.id, idx);
+        return `
+          <div class="lesson-card ${idx === activeLessonIdx ? 'active' : ''}" onclick="selectLesson(${idx})">
+            <div class="lesson-card-top">
+              <span>${l.code}</span>
+              <span class="prog-pill">${lViewed}/6</span>
+            </div>
+            <div style="font-size:16px; line-height:1.3;">${l.title}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('detail-chap-label').textContent = `${chap.name} · ${lesson.code}`;
+      document.getElementById('detail-lesson-title').textContent = `${lesson.code}: ${lesson.title}`;
+      document.getElementById('detail-keywords').innerHTML = lesson.keywords.map(k => `<span class="badge badge-yellow">${k}</span>`).join('');
+
+      document.getElementById('gp-selector').innerHTML = lesson.gps.map((g, idx) => {
+        const isV = viewedMap[`${chap.id}_${activeLessonIdx}_${idx}`];
+        return `
+          <button type="button" class="gp-pill-btn ${idx === activeGpIdx ? 'active' : ''} ${isV ? 'viewed' : ''}" onclick="selectGp(${idx})">
+            GP ${idx + 1} ${isV ? '✓' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const gpObj = lesson.gps[activeGpIdx];
+      document.getElementById('gp-detail-content').innerHTML = `
+        <div style="background:#fffdf9; border:2px solid var(--ink-color); border-radius:12px; padding:16px;">
+          <span class="badge badge-green">${gpObj.gp}</span>
+          <p style="margin-top:8px;"><strong>1. Tình huống / Nhiệm vụ:</strong> ${gpObj.situation}</p>
+          <p style="margin-top:8px;"><strong>2. Trọng tâm phản biện:</strong> ${gpObj.focus}</p>
+          <div style="margin-top:10px;">
+            <strong>3. Câu lệnh mẫu nhập vào AI:</strong>
+            <div class="prompt-box" id="active-prompt-text">${gpObj.prompt}</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn-secondary" style="font-size:14.5px;" onclick="copyPromptText(this)">Sao chép câu lệnh</button>
+              <button type="button" class="btn-secondary btn-ai" id="ai-chat-start-btn" style="font-size:14.5px;" onclick="sendChatToAI(document.getElementById('active-prompt-text').textContent)">🚀 Bắt đầu phiên AI với câu lệnh mẫu</button>
+            </div>
+          </div>
+
+          <div class="ai-chat-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <h4 style="font-size:17.5px; color:#581c87;">💬 Thực hành đối thoại phản biện trực tiếp với Gemini AI</h4>
+              <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:13.5px; background:#fff;" onclick="clearCurrentChat()">Xóa cuộc trò chuyện</button>
+            </div>
+            <div class="chat-messages" id="ai-chat-messages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="ai-chat-input" class="sketch-input" placeholder="Nhập dự đoán, câu hỏi hoặc lập luận phản biện AI của bạn..." onkeydown="if(event.key==='Enter'){event.preventDefault(); sendChatToAI();}" />
+              <button type="button" class="btn-secondary btn-ai" id="ai-chat-send-btn" onclick="sendChatToAI()">Gửi phản biện</button>
+            </div>
+          </div>
+        </div>
+      `;
+      renderChatMessages();
+    }
+
+    function selectChapter(idx) { activeChapIdx = idx; activeLessonIdx = 0; activeGpIdx = 0; renderBank(); }
+    function selectLesson(idx) { activeLessonIdx = idx; activeGpIdx = 0; renderBank(); }
+    function selectGp(idx) { activeGpIdx = idx; renderBank(); }
+
+    function copyPromptText(btn) {
+      const txt = document.getElementById('active-prompt-text').textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Đã sao chép!';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    }
+
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      viewedMap = {};
+      saveViewed();
+      renderBank();
+    });
+
+    function updateLiveProgress() {
+      const ex = EXAMS[activeExamKey];
+      let done = 0;
+      surveyQuestions.forEach((_, idx) => {
+        if (document.querySelector(`input[name="sv_${idx}"]:checked`)) done++;
+      });
+      ex.part1.forEach(q => {
+        if (document.querySelector(`input[name="${q.id}"]:checked`)) done++;
+      });
+      ex.part2.forEach(q => {
+        q.items.forEach(item => {
+          if (document.querySelector(`input[name="${q.id}_${item.key}"]:checked`)) done++;
+        });
+      });
+      ex.part3.forEach(q => {
+        const el = document.getElementById(`ans-${q.id}`);
+        if (el && el.value.trim().length > 0) done++;
+      });
+      const pct = Math.round((done / 33) * 100);
+      document.getElementById('progress-count').textContent = `${done}/33`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    document.getElementById('quiz-form').addEventListener('change', updateLiveProgress);
+    document.getElementById('quiz-form').addEventListener('input', updateLiveProgress);
+
+    renderSurvey();
+    renderExamQuestions();
+    updateLiveProgress();
+    renderSixSolutions();
+    renderBank();
+  </script>
+</body>
+</html>
