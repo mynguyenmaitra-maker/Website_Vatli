@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
       --paper: #fdfbf7;
@@ -576,6 +579,45 @@
     .chat-bar { display: flex; gap: 8px; flex-wrap: wrap; }
     .chat-bar input { flex: 1; min-width: 200px; }
 
+
+    /* Rich Markdown & Math inside AI bubbles */
+    .bubble p { margin: 4px 0; }
+    .bubble ul, .bubble ol { padding-left: 20px; margin: 5px 0; }
+    .bubble li { margin-bottom: 3px; }
+    .bubble .katex { font-size: 1.04em; }
+
+    /* Mode toggle in Phòng luyện tập AI */
+    .mode-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.8px solid var(--ink);
+      border-radius: 10px 4px 10px 4px;
+      padding: 4px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      padding: 5px 11px;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      font-family: 'Mali', cursive;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+    .mode-btn.active {
+      background: var(--yellow);
+      border-color: var(--ink);
+      color: var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+    .reveal-toggle.highlight-reveal {
+      background: var(--yellow-soft);
+    }
+
     /* Accordion ẩn đáp án cho học sinh */
     .reveal-box {
       margin-top: 14px;
@@ -908,6 +950,11 @@
                 <h2 id="studio-lesson-title" style="font-size:21px; margin-top:4px;">Bài 1: Dao động điều hòa</h2>
               </div>
               <div id="studio-keywords" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
+            </div>
+
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" id="mode-practice-btn" onclick="setStudioMode('practice')">🎯 Chế độ Luyện tập (Ẩn đáp án)</button>
+              <button type="button" class="mode-btn" id="mode-full-btn" onclick="setStudioMode('full')">📖 Xem đầy đủ toàn bộ các bước</button>
             </div>
 
             <div class="gp-tabs" id="studio-gp-tabs"></div>
@@ -1390,8 +1437,83 @@
 
     try { viewedMap = JSON.parse(localStorage.getItem('vatli11_ai_viewed') || '{}'); } catch (e) { viewedMap = {}; }
 
+    let studioViewMode = 'practice'; // 'practice' | 'full'
+
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatRichText(raw) {
+      let text = String(raw || '');
+      // Protect LaTeX math segments so Markdown does not corrupt underscores/asterisks
+      const mathTokens = [];
+      text = text.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$/g, (m) => {
+        const idx = mathTokens.length;
+        mathTokens.push(m);
+        return `@@MATH${idx}@@`;
+      });
+
+      text = escapeHtml(text);
+
+      // Bold and inline code
+      text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      text = text.replace(/`([^`]+)`/g, '<code style="background:#f1f5f9;padding:1px 5px;border-radius:4px;">$1</code>');
+
+      // Convert lines into paragraphs and lists
+      const lines = text.split('\n');
+      let out = [];
+      let listType = null;
+
+      function closeList() {
+        if (listType) { out.push(listType === 'ul' ? '</ul>' : '</ol>'); listType = null; }
+      }
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeList();
+          continue;
+        }
+        const ulMatch = trimmed.match(/^[-*•]\s+(.*)$/);
+        const olMatch = trimmed.match(/^\d+\.\s+(.*)$/);
+        if (ulMatch) {
+          if (listType !== 'ul') { closeList(); out.push('<ul>'); listType = 'ul'; }
+          out.push(`<li>${ulMatch[1]}</li>`);
+        } else if (olMatch) {
+          if (listType !== 'ol') { closeList(); out.push('<ol>'); listType = 'ol'; }
+          out.push(`<li>${olMatch[1]}</li>`);
+        } else {
+          closeList();
+          out.push(`<p>${trimmed}</p>`);
+        }
+      }
+      closeList();
+
+      let htmlOut = out.join('');
+      htmlOut = htmlOut.replace(/@@MATH(\d+)@@/g, (_, idx) => escapeHtml(mathTokens[Number(idx)]));
+      return htmlOut;
+    }
+
+    function renderMathIn(el) {
+      if (!el || typeof window.renderMathInElement !== 'function') return;
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {}
+    }
+
+    function setStudioMode(mode) {
+      studioViewMode = mode;
+      document.getElementById('mode-practice-btn').classList.toggle('active', mode === 'practice');
+      document.getElementById('mode-full-btn').classList.toggle('active', mode === 'full');
+      renderStudio();
     }
 
     function openView(viewId) {
@@ -1731,7 +1853,8 @@
           resBox.innerHTML = `<strong style="color:#be123c;">Không thể gọi Gemini AI:</strong> ${data.error || 'Lỗi kết nối.'}`;
         } else {
           const sc = data.score === 1 ? 1 : 0;
-          resBox.innerHTML = `<strong style="color:${sc ? '#15803d' : '#be123c'};">✨ Gemini AI chấm: ${sc}/1 đơn vị</strong><br>${escapeHtml(data.comment)}`;
+          resBox.innerHTML = `<strong style="color:${sc ? '#15803d' : '#be123c'};">✨ Gemini AI chấm: ${sc}/1 đơn vị</strong><div style="margin-top:4px;">${formatRichText(data.comment)}</div>`;
+          renderMathIn(resBox);
           const radio = document.querySelector(`input[name="grade_${qid}"][value="${sc}"]`);
           if (radio) radio.checked = true;
           recalculateAll();
@@ -1898,36 +2021,51 @@
         return `<button type="button" class="gp-tab ${idx === activeGpIdx ? 'active' : ''} ${isV ? 'viewed' : ''}" onclick="selectStudioGp(${idx})">GP ${idx + 1} ${isV ? '✓' : ''}</button>`;
       }).join('');
 
-      // Tách phần Nhiệm vụ (hiển thị ngay) và phần Đối chiếu/Đáp án (ẩn vào hộp bấm mở)
-      const taskBlocks = [];
-      const answerBlocks = [];
-      let inAnswerSection = false;
-      gpObj.blocks.forEach(b => {
-        if (b.type === 'step') {
-          inAnswerSection = isAnswerOrConclusionBlock(b, activeGpIdx);
-        }
-        if (inAnswerSection || isAnswerOrConclusionBlock(b, activeGpIdx)) {
-          answerBlocks.push(b);
-        } else {
-          taskBlocks.push(b);
-        }
-      });
-
-      document.getElementById('studio-task-area').innerHTML = `
-        <div style="margin-bottom:8px;"><span class="badge badge-green" style="font-size:14px;">${escapeHtml(gpObj.gp)}</span></div>
-        ${renderBlocksHtml(taskBlocks.length ? taskBlocks : gpObj.blocks.slice(0, 2))}
-        <div style="margin-top:8px;">
-          <button type="button" class="btn btn-sm" onclick="copyCurrentPrompt(this)">📋 Sao chép câu lệnh mẫu</button>
-        </div>
-      `;
-
-      // Reset hộp ẩn đáp án
+      const revBox = document.querySelector('.reveal-box');
+      const revBtn = document.getElementById('studio-reveal-btn');
       const revBody = document.getElementById('studio-reveal-body');
-      revBody.classList.remove('open');
-      document.getElementById('studio-reveal-arrow').textContent = '▼';
-      revBody.innerHTML = answerBlocks.length
-        ? renderBlocksHtml(answerBlocks)
-        : `<p style="color:var(--ink-muted);">Bạn có thể đối chiếu lập luận của mình trực tiếp qua cuộc trò chuyện với Gemini AI ở trên.</p>`;
+
+      if (studioViewMode === 'full') {
+        document.getElementById('studio-task-area').innerHTML = `
+          <div style="margin-bottom:8px;"><span class="badge badge-green" style="font-size:14px;">${escapeHtml(gpObj.gp)}</span></div>
+          ${renderBlocksHtml(gpObj.blocks)}
+          <div style="margin-top:8px;">
+            <button type="button" class="btn btn-sm" onclick="copyCurrentPrompt(this)">📋 Sao chép câu lệnh mẫu</button>
+          </div>
+        `;
+        revBox.style.display = 'none';
+      } else {
+        // Chế độ Luyện tập: Tách phần Nhiệm vụ và phần Đáp án/Bước 3–5 (ẩn vào hộp bấm mở)
+        const taskBlocks = [];
+        const answerBlocks = [];
+        let inAnswerSection = false;
+        gpObj.blocks.forEach(b => {
+          if (b.type === 'step') {
+            inAnswerSection = isAnswerOrConclusionBlock(b, activeGpIdx);
+          }
+          if (inAnswerSection || isAnswerOrConclusionBlock(b, activeGpIdx)) {
+            answerBlocks.push(b);
+          } else {
+            taskBlocks.push(b);
+          }
+        });
+
+        document.getElementById('studio-task-area').innerHTML = `
+          <div style="margin-bottom:8px;"><span class="badge badge-green" style="font-size:14px;">${escapeHtml(gpObj.gp)}</span></div>
+          ${renderBlocksHtml(taskBlocks.length ? taskBlocks : gpObj.blocks.slice(0, 2))}
+          <div style="margin-top:8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="copyCurrentPrompt(this)">📋 Sao chép câu lệnh mẫu</button>
+            ${answerBlocks.length ? `<span style="font-size:13.5px; color:#b45309;">🔒 Đã tạm ẩn ${answerBlocks.length} mục đối chiếu/kết luận để bạn tự phản biện cùng AI trước.</span>` : ''}
+          </div>
+        `;
+
+        revBox.style.display = answerBlocks.length ? 'block' : 'none';
+        revBtn.classList.add('highlight-reveal');
+        revBtn.querySelector('span').textContent = `🔓 Mở xem tiếp ${answerBlocks.length} mục đối chiếu & Kết luận chuẩn (Bước 3–5 / mục d, e...)`;
+        revBody.classList.remove('open');
+        document.getElementById('studio-reveal-arrow').textContent = '▼';
+        revBody.innerHTML = renderBlocksHtml(answerBlocks);
+      }
 
       renderStudioChatLog();
     }
@@ -1964,9 +2102,11 @@
       }
       box.innerHTML = hist.map(m => `
         <div class="bubble ${m.role === 'user' ? 'user' : 'model'}">
-          <strong>${m.role === 'user' ? 'Bạn:' : 'Gemini AI:'}</strong><br>${escapeHtml(m.text)}
+          <strong>${m.role === 'user' ? 'Bạn:' : 'Gemini AI:'}</strong>
+          <div style="margin-top:4px;">${m.role === 'user' ? escapeHtml(m.text).replace(/\n/g, '<br>') : formatRichText(m.text)}</div>
         </div>
       `).join('');
+      renderMathIn(box);
       box.scrollTop = box.scrollHeight;
     }
 
