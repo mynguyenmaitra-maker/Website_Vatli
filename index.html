@@ -1955,17 +1955,25 @@
     }
 
     function isAnswerOrConclusionBlock(b, gpIdx) {
-      const txt = ((b.label || '') + ' ' + (b.text || '')).toLowerCase();
       if (b.type === 'step') {
-        return txt.includes('bước 3') || txt.includes('bước 4') || txt.includes('bước 5');
+        const s = (b.text || '').toLowerCase();
+        return s.includes('bước 3') || s.includes('bước 4') || s.includes('bước 5');
       }
       if (b.type === 'bullet') {
-        const spoilerKeys = [
+        const lbl = (b.label || '').toLowerCase().trim();
+        // Chỉ dựa vào tiêu đề mục (label), tuyệt đối không ẩn các mục hướng dẫn/nhiệm vụ như a), b), c)
+        if (lbl.startsWith('a)') || lbl.startsWith('b)') || lbl.startsWith('c)') ||
+            lbl.startsWith('1.') || lbl.startsWith('2.') || lbl.startsWith('4.') ||
+            lbl.startsWith('ví dụ') || lbl.startsWith('loại prompt')) {
+          return false;
+        }
+        const spoilerLabelKeys = [
           'dự đoán độc lập', 'kiểm tra', 'đối chiếu', 'phản biện ngộ nhận', 'kết luận',
+          'bác bỏ suy luận', 'không đồng nhất',
           'd)', 'e)', 'tranh luận và phản biện', '3. các câu hỏi', '5. giai đoạn',
-          'biểu hiện tư duy', 'giá trị trung bình', 'nhận xét số liệu', 'kiểm chứng', 'trọng tâm tư duy'
+          'biểu hiện tư duy', 'giá trị trung bình', 'nhận xét', 'kiểm chứng', 'trọng tâm tư duy'
         ];
-        return spoilerKeys.some(k => txt.includes(k));
+        return spoilerLabelKeys.some(k => lbl.startsWith(k) || lbl.includes(k));
       }
       return false;
     }
